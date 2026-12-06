@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" width="420" height="170" role="img" aria-label="A commit history where every commit passes the tests. One attempt fails, is reverted, and is replaced by a passing commit.">
+<title>A commit history where every commit passes the tests. One attempt fails, is reverted, and is replaced by a passing commit.</title>
+<style>
+.serif{font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:10.5px}
+.ink{fill:#f1f5f9}.muted{fill:#8b98a9}.accent{fill:#6ea8fe}.ok{fill:#4ade80}.bad{fill:#f87171}
+.s-ink{stroke:#f1f5f9}.s-hair{stroke:#343b45}.s-accent{stroke:#6ea8fe}.s-ok{stroke:#4ade80}.s-bad{stroke:#f87171}
+.f-hair{fill:#343b45}
+.nofill{fill:none}
+.pop{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+@keyframes c0{0%,6%{opacity:0;transform:scale(.3)}9%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes c1{0%,14%{opacity:0;transform:scale(.3)}17%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes c2{0%,22%{opacity:0;transform:scale(.3)}25%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes c3{0%,44%{opacity:0;transform:scale(.3)}47%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes c4{0%,54%{opacity:0;transform:scale(.3)}57%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes c5{0%,64%{opacity:0;transform:scale(.3)}67%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes c6{0%,74%{opacity:0;transform:scale(.3)}77%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes failed{0%,30%{opacity:0}33%,40%{opacity:1}43%,100%{opacity:0}}
+.commit{animation-duration:8s;animation-timing-function:cubic-bezier(.3,1.4,.5,1);animation-iteration-count:infinite}
+.failed{opacity:0;animation:failed 8s linear infinite}
+</style>
+
+<text class="mono muted" x="20" y="30">main</text>
+<line class="s-hair" x1="40" y1="84" x2="380" y2="84"/>
+<g class="failed">
+  <circle class="s-bad nofill" cx="210" cy="84" r="8" stroke-width="1.5"/>
+  <path class="s-bad nofill" d="M206.5 80.5 l7 7 m0 -7 l-7 7" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="mono bad" x="210" y="60" text-anchor="middle">tests fail · reverted</text>
+</g>
+<g class="pop commit" style="animation-name:c0">
+  <circle class="ok" cx="40" cy="84" r="8"/>
+  <path class="nofill" stroke="#0d1117" d="M36.4 84.2 l2.6 2.6 l4.8 -5.4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="pop commit" style="animation-name:c1">
+  <circle class="ok" cx="97" cy="84" r="8"/>
+  <path class="nofill" stroke="#0d1117" d="M93.4 84.2 l2.6 2.6 l4.8 -5.4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="pop commit" style="animation-name:c2">
+  <circle class="ok" cx="153" cy="84" r="8"/>
+  <path class="nofill" stroke="#0d1117" d="M149.4 84.2 l2.6 2.6 l4.8 -5.4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="pop commit" style="animation-name:c3">
+  <circle class="ok" cx="210" cy="84" r="8"/>
+  <path class="nofill" stroke="#0d1117" d="M206.4 84.2 l2.6 2.6 l4.8 -5.4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="pop commit" style="animation-name:c4">
+  <circle class="ok" cx="267" cy="84" r="8"/>
+  <path class="nofill" stroke="#0d1117" d="M263.4 84.2 l2.6 2.6 l4.8 -5.4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="pop commit" style="animation-name:c5">
+  <circle class="ok" cx="323" cy="84" r="8"/>
+  <path class="nofill" stroke="#0d1117" d="M319.4 84.2 l2.6 2.6 l4.8 -5.4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="pop commit" style="animation-name:c6">
+  <circle class="ok" cx="380" cy="84" r="8"/>
+  <path class="nofill" stroke="#0d1117" d="M376.4 84.2 l2.6 2.6 l4.8 -5.4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text class="mono muted" x="40" y="114">atomic</text>
+<text class="mono muted" x="210" y="114" text-anchor="middle">reviewable</text>
+<text class="mono muted" x="380" y="114" text-anchor="end">git-bisectable</text>
+<text class="mono muted" x="20" y="158">the model proposes; your tests decide</text>
+
+</svg>

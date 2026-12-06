@@ -1,0 +1,128 @@
+<a href="https://utsabpant.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <img src="assets/hero-light.svg" width="100%" alt="Utsab Pant. Engineering leader and architect. Agentic engineering, cloud architecture. Milwaukee, WI.">
+  </picture>
+</a>
+
+A seasoned technology leader with 12+ years of experience turning vision into reality. I've delivered projects across edtech, financial services, industrial automation, and manufacturing — optimizing processes, enhancing efficiency, and reducing costs along the way.
+
+Currently leading the content authoring platform at College Board, building tools that empower educators and shape opportunities for millions of students. I believe in building not just software, but teams that thrive.
+
+[Website](https://utsabpant.com) · [Writing](https://utsabpant.com/blog) · [LinkedIn](https://www.linkedin.com/in/utsab-pant-00415b71) · [Email](mailto:utsabpant@utsabpant.com)
+
+## Agentic engineering
+
+Open-source tools for building, testing, and supervising AI agents.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/utsabpanta/agent-factory">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/agent-factory-dark.svg">
+          <img src="assets/agent-factory-light.svg" width="100%" alt="Three candidate agents run toward a held-out eval gate. Two are rejected, one passes and ships.">
+        </picture>
+      </a>
+      <h3><a href="https://github.com/utsabpanta/agent-factory">agent-factory</a></h3>
+      <p>Agents interview for the job. A factory that builds AI agents from a brief, generates their tests, and ships them only if they pass held-out evals.</p>
+      <sub><code>TypeScript</code> <code>evals</code> <code>multi-agent</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/utsabpanta/tracebird">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/tracebird-dark.svg">
+          <img src="assets/tracebird-light.svg" width="100%" alt="A trace waterfall of an agent run. A playhead scrubs forward and back through the spans.">
+        </picture>
+      </a>
+      <h3><a href="https://github.com/utsabpanta/tracebird">tracebird</a></h3>
+      <p>Local-first, time-travel debugger for AI agent runs. Point any OpenTelemetry agent at it; step, scrub, and diff. No cloud, no account.</p>
+      <sub><code>TypeScript</code> <code>OpenTelemetry</code> <code>observability</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/utsabpanta/alarmdrill">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/alarmdrill-dark.svg">
+          <img src="assets/alarmdrill-light.svg" width="100%" alt="A latency chart. A fault is injected, the metric crosses the alert threshold, the alert fires and the diagnosis is graded.">
+        </picture>
+      </a>
+      <h3><a href="https://github.com/utsabpanta/alarmdrill">alarmdrill</a></h3>
+      <p>Chaos engineering for your alerts. Injects a known fault, then makes a blinded LLM agent diagnose it from telemetry alone, and grades whether your monitoring was good enough.</p>
+      <sub><code>TypeScript</code> <code>chaos engineering</code> <code>evals</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/utsabpanta/evergreen-migration-agent">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/evergreen-dark.svg">
+          <img src="assets/evergreen-light.svg" width="100%" alt="A commit history where every commit passes the tests. One attempt fails, is reverted, and is replaced by a passing commit.">
+        </picture>
+      </a>
+      <h3><a href="https://github.com/utsabpanta/evergreen-migration-agent">evergreen-migration-agent</a></h3>
+      <p>Autonomous code-migration agent where every single commit passes your full test suite: atomic, reviewable, git-bisectable. The model proposes; your tests decide.</p>
+      <sub><code>Python</code> <code>migrations</code> <code>verification</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/utsabpanta/claude-code-toolkit">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-dark.svg">
+          <img src="assets/toolkit-light.svg" width="100%" alt="A terminal. npm test is allowed by the hook. rm -rf of the home directory is blocked with exit code 2.">
+        </picture>
+      </a>
+      <h3><a href="https://github.com/utsabpanta/claude-code-toolkit">claude-code-toolkit</a></h3>
+      <p>Safety hooks for Claude Code that actually block. Every hook tested. Installs with zero settings.json editing, plus 12 specialist review agents.</p>
+      <sub><code>Shell</code> <code>guardrails</code> <code>policy as code</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://utsabpant.com/loopcraft/">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/loopcraft-dark.svg">
+          <img src="assets/loopcraft-light.svg" width="100%" alt="A track with six stations lighting up in order: tools, context, planning, verification, guardrails, orchestration.">
+        </picture>
+      </a>
+      <h3><a href="https://github.com/utsabpanta/loopcraft">loopcraft</a> · <a href="https://utsabpant.com/loopcraft/">try it</a></h3>
+      <p>An interactive workshop for learning agentic engineering: steer simulated agents through tools, context, planning, verification, guardrails and orchestration.</p>
+      <sub><code>TypeScript</code> <code>interactive</code> <code>teaching</code></sub>
+    </td>
+  </tr>
+</table>
+
+Also: [claudeledger](https://github.com/utsabpanta/claudeledger), local-first analytics for Claude Code session logs · [deftshell](https://github.com/utsabpanta/deftshell), a context-aware terminal in Rust that warns about dangerous commands
+
+## Writing
+
+Recent posts on [utsabpant.com](https://utsabpant.com/blog) about working with coding agents.
+
+| | |
+|:--|:--|
+| `2026-11-22` | [How Much Human Review Is Enough When Agents Write the Code?](https://utsabpant.com/blog/how-much-human-review-is-enough) |
+| `2026-10-25` | [Policy as Code for Coding Agents](https://utsabpant.com/blog/policy-as-code-for-coding-agents) |
+| `2026-08-29` | [Running Coding Agents in Parallel: The Bottleneck Moved](https://utsabpant.com/blog/running-coding-agents-in-parallel) |
+| `2026-07-13` | [Spec-Driven Development, Without the Hype](https://utsabpant.com/blog/spec-driven-development-without-the-hype) |
+| `2026-06-14` | [Code Review When the Author Is an AI Agent](https://utsabpant.com/blog/code-review-when-the-author-is-ai) |
+| `2026-05-02` | [Making Your Website Agent-Ready](https://utsabpant.com/blog/making-your-website-agent-ready) |
+| `2026-04-11` | [Agentic Engineering: A Practical Guide to Working With AI Agents](https://utsabpant.com/blog/agentic-engineering-practical-guide) |
+
+Also on architecture and leadership: [RAG Architecture Patterns](https://utsabpant.com/blog/rag-architecture-patterns) · [Event-Driven Architecture](https://utsabpant.com/blog/event-driven-architecture-guide) · [Technical Debt: A Shared Responsibility](https://utsabpant.com/blog/technical-debt-as-leadership) · [all posts](https://utsabpant.com/blog)
+
+## More projects
+
+| | |
+|:--|:--|
+| [aws-system-design](https://github.com/utsabpanta/aws-system-design) | Version-controlled reference for AWS and system design: 132 service deep-dives, 16 patterns, 25 interview walkthroughs, 12 reference architectures. |
+| [system-design-prototypes](https://github.com/utsabpanta/system-design-prototypes) | Cell-based multi-tenant architecture on real AWS CDK deployed to LocalStack: blast-radius containment, tenant isolation, live tenant migration. |
+| [interview-coach](https://github.com/utsabpanta/interview-coach) · [try it](https://utsabpant.com/interview-coach/) | Callback: spoken, two-way mock interviews for any job posting. Free with open models, no signup, no server. |
+| [ai-tutoring](https://github.com/utsabpanta/ai-tutoring) | A local-first AI tutor that coaches by asking questions rather than producing finished homework. Runs fully offline via Ollama. |
+| [aws-architect-academy](https://github.com/utsabpanta/aws-architect-academy) · [try it](https://utsabpant.com/aws-architect-academy/) | Interactive study materials for AWS Solutions Architect Associate and Professional. |
+| [lambda-expressway](https://github.com/utsabpanta/lambda-expressway) | Express-style APIs on AWS Lambda with TypeScript, Zod validation, and zero dependencies. |
+
+## Get in touch
+
+The best way to reach me is email. I'm always glad to talk architecture, engineering leadership, or open source.
+
+[utsabpant@utsabpant.com](mailto:utsabpant@utsabpant.com)
+
+<sub>AWS Certified Solutions Architect · Certified Scrum Product Owner</sub>

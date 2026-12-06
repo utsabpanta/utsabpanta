@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" width="420" height="170" role="img" aria-label="A terminal. npm test is allowed by the hook. rm -rf of the home directory is blocked with exit code 2.">
+<title>A terminal. npm test is allowed by the hook. rm -rf of the home directory is blocked with exit code 2.</title>
+<style>
+.serif{font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:10.5px}
+.ink{fill:#f1f5f9}.muted{fill:#8b98a9}.accent{fill:#6ea8fe}.ok{fill:#4ade80}.bad{fill:#f87171}
+.s-ink{stroke:#f1f5f9}.s-hair{stroke:#343b45}.s-accent{stroke:#6ea8fe}.s-ok{stroke:#4ade80}.s-bad{stroke:#f87171}
+.f-hair{fill:#343b45}
+.nofill{fill:none}
+.pop{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+@keyframes t0{0%,5%{fill-opacity:0}5.2%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t1{0%,5.9%{fill-opacity:0}6.1%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t2{0%,6.8%{fill-opacity:0}7%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t3{0%,7.7%{fill-opacity:0}7.9%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t4{0%,8.6%{fill-opacity:0}8.8%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t5{0%,9.5%{fill-opacity:0}9.7%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t6{0%,10.4%{fill-opacity:0}10.6%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t7{0%,11.3%{fill-opacity:0}11.5%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t8{0%,34%{fill-opacity:0}34.2%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t9{0%,34.9%{fill-opacity:0}35.1%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t10{0%,35.8%{fill-opacity:0}36%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t11{0%,36.7%{fill-opacity:0}36.9%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t12{0%,37.6%{fill-opacity:0}37.8%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t13{0%,38.5%{fill-opacity:0}38.7%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t14{0%,39.4%{fill-opacity:0}39.6%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t15{0%,40.3%{fill-opacity:0}40.5%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t16{0%,41.2%{fill-opacity:0}41.4%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes v1{0%,16%{opacity:0}17.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes v2{0%,50%{opacity:0}51.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes strike{0%,46%{stroke-dashoffset:100;opacity:1}50%,92%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.cmd{font-size:13px}
+.v1{animation:v1 8s linear infinite}.v2{animation:v2 8s linear infinite}
+.strike{stroke-dasharray:100;animation:strike 8s linear infinite}
+</style>
+
+<text class="mono muted" x="20" y="30">PreToolUse hook</text>
+<line class="s-hair" x1="20" y1="42" x2="400" y2="42"/>
+<text class="mono cmd" x="20" y="76"><tspan class="muted">$ </tspan><tspan class="ink"><tspan style="animation:t0 8s linear infinite">n</tspan><tspan style="animation:t1 8s linear infinite">p</tspan><tspan style="animation:t2 8s linear infinite">m</tspan><tspan style="animation:t3 8s linear infinite">&#160;</tspan><tspan style="animation:t4 8s linear infinite">t</tspan><tspan style="animation:t5 8s linear infinite">e</tspan><tspan style="animation:t6 8s linear infinite">s</tspan><tspan style="animation:t7 8s linear infinite">t</tspan></tspan></text>
+<text class="mono ok v1" x="400" y="76" text-anchor="end">✓ allowed</text>
+<text class="mono cmd" x="20" y="112"><tspan class="muted">$ </tspan><tspan class="ink"><tspan style="animation:t8 8s linear infinite">r</tspan><tspan style="animation:t9 8s linear infinite">m</tspan><tspan style="animation:t10 8s linear infinite">&#160;</tspan><tspan style="animation:t11 8s linear infinite">-</tspan><tspan style="animation:t12 8s linear infinite">r</tspan><tspan style="animation:t13 8s linear infinite">f</tspan><tspan style="animation:t14 8s linear infinite">&#160;</tspan><tspan style="animation:t15 8s linear infinite">~</tspan><tspan style="animation:t16 8s linear infinite">/</tspan></tspan></text>
+<line class="s-bad strike" x1="34" y1="108" x2="108" y2="108" stroke-width="1.5" pathLength="100"/>
+<text class="mono bad v2" x="400" y="112" text-anchor="end">✕ blocked · exit 2</text>
+<text class="mono muted" x="20" y="158">safety hooks that actually block</text>
+
+</svg>

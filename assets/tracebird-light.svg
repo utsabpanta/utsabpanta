@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" width="420" height="170" role="img" aria-label="A trace waterfall of an agent run. A playhead scrubs forward and back through the spans.">
+<title>A trace waterfall of an agent run. A playhead scrubs forward and back through the spans.</title>
+<style>
+.serif{font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:10.5px}
+.ink{fill:#0f172a}.muted{fill:#64748b}.accent{fill:#2563eb}.ok{fill:#15803d}.bad{fill:#b91c1c}
+.s-ink{stroke:#0f172a}.s-hair{stroke:#d5dbe3}.s-accent{stroke:#2563eb}.s-ok{stroke:#15803d}.s-bad{stroke:#b91c1c}
+.f-hair{fill:#d5dbe3}
+.nofill{fill:none}
+.pop{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<defs><clipPath id="played"><rect x="30" y="30" height="116" width="250">
+  <animate attributeName="width" dur="8s" repeatCount="indefinite" calcMode="spline" values="0;340;340;130;130;250;250;0" keyTimes="0;.28;.38;.54;.64;.8;.9;1" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+</rect></clipPath></defs>
+<text class="mono muted" x="30" y="24">agent.run</text>
+<text class="mono muted" x="370" y="24" text-anchor="end">otel spans</text>
+<rect class="f-hair" x="30" y="38" width="340" height="9" rx="2"/><rect class="f-hair" x="30" y="56" width="92" height="9" rx="2"/><rect class="f-hair" x="126" y="74" width="70" height="9" rx="2"/><rect class="f-hair" x="200" y="92" width="84" height="9" rx="2"/><rect class="f-hair" x="288" y="110" width="48" height="9" rx="2"/><rect class="f-hair" x="340" y="128" width="30" height="9" rx="2"/>
+<g clip-path="url(#played)"><rect class="ink" x="30" y="38" width="340" height="9" rx="2"/><rect class="ink" x="30" y="56" width="92" height="9" rx="2"/><rect class="ink" x="126" y="74" width="70" height="9" rx="2"/><rect class="ink" x="200" y="92" width="84" height="9" rx="2"/><rect class="ink" x="288" y="110" width="48" height="9" rx="2"/><rect class="ink" x="340" y="128" width="30" height="9" rx="2"/></g>
+<g transform="translate(250 0)">
+  <animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="spline" values="0 0;340 0;340 0;130 0;130 0;250 0;250 0;0 0" keyTimes="0;.28;.38;.54;.64;.8;.9;1" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>
+  <line class="s-accent" x1="30" y1="30" x2="30" y2="144" stroke-width="1.5"/>
+  <path class="accent" d="M25 28 h10 l-5 7 z"/>
+</g>
+<text class="mono muted" x="20" y="158">step, scrub, and diff any agent run</text>
+
+</svg>
