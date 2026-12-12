@@ -1,11 +1,11 @@
 <a href="https://utsabpant.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img src="assets/hero-light.svg" width="100%" alt="Utsab Pant, principal engineer and architect. An engineering drawing of an agent platform drafts itself, with a title block: agentic systems and cloud architecture, Milwaukee, WI, AWS Certified Solutions Architect.">
+    <img src="assets/hero-light.svg" width="100%" alt="Utsab Pant, engineering leader and architect. An engineering drawing of an agent platform drafts itself, with a title block: agentic systems and cloud architecture, Milwaukee, WI, AWS Certified Solutions Architect.">
   </picture>
 </a>
 
-I'm a principal engineer and architect with 12+ years of shipping software across edtech, financial services, industrial automation, and manufacturing.
+I'm an engineering leader and architect with 12+ years of shipping software across edtech, financial services, industrial automation, and manufacturing.
 
 Today I lead the content authoring platform at College Board, building the tools educators rely on to shape opportunities for millions of students. I care as much about building teams that thrive as about the software they ship.
 

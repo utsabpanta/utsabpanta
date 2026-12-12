@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" width="840" height="380" role="img" aria-label="An engineering drawing sheet. Utsab Pant, principal engineer and architect. A system diagram of client, gateway, policy hooks, agent runtime, eval gate, tools and an event bus drafts itself. Title block: agentic systems and cloud architecture, Milwaukee, WI, AWS Certified Solutions Architect.">
-<title>An engineering drawing sheet. Utsab Pant, principal engineer and architect. A system diagram of client, gateway, policy hooks, agent runtime, eval gate, tools and an event bus drafts itself. Title block: agentic systems and cloud architecture, Milwaukee, WI, AWS Certified Solutions Architect.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" width="840" height="380" role="img" aria-label="An engineering drawing sheet. Utsab Pant, engineering leader and architect. A system diagram of client, gateway, policy hooks, agent runtime, eval gate, tools and an event bus drafts itself. Title block: agentic systems and cloud architecture, Milwaukee, WI, AWS Certified Solutions Architect.">
+<title>An engineering drawing sheet. Utsab Pant, engineering leader and architect. A system diagram of client, gateway, policy hooks, agent runtime, eval gate, tools and an event bus drafts itself. Title block: agentic systems and cloud architecture, Milwaukee, WI, AWS Certified Solutions Architect.</title>
 <style>
 .serif{font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
 .mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:10.5px}
@@ -51,7 +51,7 @@
 
 <g class="up" style="animation-delay:.1s"><text class="cap" x="48" y="62">SHEET 01 · PROFILE · SCALE 1:1</text></g>
 <g class="up" style="animation-delay:.25s"><text class="sans name t-ink" x="45" y="124">Utsab Pant</text></g>
-<g class="up" style="animation-delay:.45s"><text class="sans role t-acc" x="48" y="156">Principal engineer &amp; architect</text></g>
+<g class="up" style="animation-delay:.45s"><text class="sans role t-acc" x="48" y="156">Engineering leader &amp; architect</text></g>
 <g class="up" style="animation-delay:.65s">
   <text class="sans lede t-body" x="48" y="192">I design cloud systems, the AI agents that run</text>
   <text class="sans lede t-body" x="48" y="212">inside them, and the teams that ship both.</text>

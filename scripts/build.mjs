@@ -93,7 +93,7 @@ const PEN = [[478, 52], [594, 52], [710, 52], [594, 124], [478, 124], [710, 124]
 const hero = svg(
   840,
   380,
-  'An engineering drawing sheet. Utsab Pant, principal engineer and architect. A system diagram of client, gateway, policy hooks, agent runtime, eval gate, tools and an event bus drafts itself. Title block: agentic systems and cloud architecture, Milwaukee, WI, AWS Certified Solutions Architect.',
+  'An engineering drawing sheet. Utsab Pant, engineering leader and architect. A system diagram of client, gateway, policy hooks, agent runtime, eval gate, tools and an event bus drafts itself. Title block: agentic systems and cloud architecture, Milwaukee, WI, AWS Certified Solutions Architect.',
   (t) => {
     const b = bpOf(t);
     const penKf = PEN.map(([x, y], i) => `${Math.round((i / (PEN.length - 1)) * 92)}%{transform:translate(${x}px,${y}px)}`).join('');
@@ -158,7 +158,7 @@ ${zonesX}${zonesY}
 
 <g class="up" style="animation-delay:.1s"><text class="cap" x="48" y="62">SHEET 01 · PROFILE · SCALE 1:1</text></g>
 <g class="up" style="animation-delay:.25s"><text class="sans name t-ink" x="45" y="124">Utsab Pant</text></g>
-<g class="up" style="animation-delay:.45s"><text class="sans role t-acc" x="48" y="156">Principal engineer &amp; architect</text></g>
+<g class="up" style="animation-delay:.45s"><text class="sans role t-acc" x="48" y="156">Engineering leader &amp; architect</text></g>
 <g class="up" style="animation-delay:.65s">
   <text class="sans lede t-body" x="48" y="192">I design cloud systems, the AI agents that run</text>
   <text class="sans lede t-body" x="48" y="212">inside them, and the teams that ship both.</text>
