@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 150" width="840" height="150" role="img" aria-label="At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 6 open-source tools for AI agents. 7 essays on agentic engineering in 2026.">
+<title>At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 6 open-source tools for AI agents. 7 essays on agentic engineering in 2026.</title>
+<style>
+.serif{font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:10.5px}
+.ink{fill:#0f172a}.muted{fill:#64748b}.accent{fill:#2563eb}.ok{fill:#15803d}.bad{fill:#b91c1c}
+.s-ink{stroke:#0f172a}.s-hair{stroke:#d5dbe3}.s-accent{stroke:#2563eb}.s-ok{stroke:#15803d}.s-bad{stroke:#b91c1c}
+.f-hair{fill:#d5dbe3}
+.nofill{fill:none}
+.pop{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.sans{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif}
+.paper{fill:#fbfcfe}.frame{stroke:#c9d6e6}.ln{stroke:#1e3a5f}.acc{stroke:#1f6feb}
+.t-ink{fill:#0b1f36}.t-body{fill:#334a66}.t-muted{fill:#6a7f99}.t-acc{fill:#1f6feb}.t-line{fill:#1e3a5f}
+.zone{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:8px;fill:#6a7f99;letter-spacing:.1em}
+.cap{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:9px;letter-spacing:.16em;fill:#6a7f99}
+
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.up{opacity:0;animation:up 1s cubic-bezier(.22,.8,.2,1) both}
+.dr{stroke-dasharray:100;animation:draw 1.2s cubic-bezier(.22,.8,.2,1) both}
+.num{font-size:40px;font-weight:650;letter-spacing:-.03em}
+.lab{font-size:12.5px}
+</style>
+
+<defs><pattern id="spgridm" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e8eef6" stroke-width="1"/></pattern>
+<pattern id="spgrid" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#spgridm)"/><path d="M100 0H0V100" fill="none" stroke="#d6e0ec" stroke-width="1"/></pattern></defs>
+<rect class="paper" x=".5" y=".5" width="839" height="149" rx="12"/>
+<rect x="20" y="20" width="800" height="110" fill="url(#spgrid)" opacity=".9"/>
+<rect class="frame" x=".5" y=".5" width="839" height="149" rx="12" fill="none"/>
+<rect class="ln" x="20" y="20" width="800" height="110" fill="none" stroke-width="1.2" opacity=".55"/>
+
+<line class="acc dr" x1="44" y1="38" x2="74" y2="38" stroke-width="2" pathLength="100" style="animation-delay:0.2s"/>
+<g class="up" style="animation-delay:0.15s">
+  <text class="sans num t-ink" x="42" y="84">12+</text>
+  <text class="sans lab t-body" x="44" y="104">years shipping</text>
+  <text class="sans lab t-body" x="44" y="120">production software</text>
+</g>
+<line class="frame" x1="220" y1="20" x2="220" y2="130"/>
+<line class="acc dr" x1="244" y1="38" x2="274" y2="38" stroke-width="2" pathLength="100" style="animation-delay:0.35s"/>
+<g class="up" style="animation-delay:0.3s">
+  <text class="sans num t-ink" x="242" y="84">4</text>
+  <text class="sans lab t-body" x="244" y="104">industries, from edtech</text>
+  <text class="sans lab t-body" x="244" y="120">to manufacturing</text>
+</g>
+<line class="frame" x1="420" y1="20" x2="420" y2="130"/>
+<line class="acc dr" x1="444" y1="38" x2="474" y2="38" stroke-width="2" pathLength="100" style="animation-delay:0.5s"/>
+<g class="up" style="animation-delay:0.44999999999999996s">
+  <text class="sans num t-ink" x="442" y="84">6</text>
+  <text class="sans lab t-body" x="444" y="104">open-source tools</text>
+  <text class="sans lab t-body" x="444" y="120">for AI agents</text>
+</g>
+<line class="frame" x1="620" y1="20" x2="620" y2="130"/>
+<line class="acc dr" x1="644" y1="38" x2="674" y2="38" stroke-width="2" pathLength="100" style="animation-delay:0.6499999999999999s"/>
+<g class="up" style="animation-delay:0.6s">
+  <text class="sans num t-ink" x="642" y="84">7</text>
+  <text class="sans lab t-body" x="644" y="104">essays on agentic</text>
+  <text class="sans lab t-body" x="644" y="120">engineering in 2026</text>
+</g>
+
+</svg>

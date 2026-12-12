@@ -1,17 +1,32 @@
 <a href="https://utsabpant.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img src="assets/hero-light.svg" width="100%" alt="Utsab Pant. Engineering leader and architect. Agentic engineering, cloud architecture. Milwaukee, WI.">
+    <img src="assets/hero-light.svg" width="100%" alt="Utsab Pant, principal engineer and architect. An engineering drawing of an agent platform drafts itself, with a title block: agentic systems and cloud architecture, Milwaukee, WI, AWS Certified Solutions Architect.">
   </picture>
 </a>
 
-A seasoned technology leader with 12+ years of experience turning vision into reality. I've delivered projects across edtech, financial services, industrial automation, and manufacturing — optimizing processes, enhancing efficiency, and reducing costs along the way.
+I'm a principal engineer and architect with 12+ years of shipping software across edtech, financial services, industrial automation, and manufacturing.
 
-Currently leading the content authoring platform at College Board, building tools that empower educators and shape opportunities for millions of students. I believe in building not just software, but teams that thrive.
+Today I lead the content authoring platform at College Board, building the tools educators rely on to shape opportunities for millions of students. I care as much about building teams that thrive as about the software they ship.
+
+In the open, I build tools for agentic engineering, making AI agents easier to build, test, and supervise, and I write about what I learn along the way.
 
 [Website](https://utsabpant.com) · [Writing](https://utsabpant.com/blog) · [LinkedIn](https://www.linkedin.com/in/utsab-pant-00415b71) · [Email](mailto:utsabpant@utsabpant.com)
 
-## Agentic engineering
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/spec-dark.svg">
+  <img src="assets/spec-light.svg" width="100%" alt="At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 6 open-source tools for AI agents. 7 essays on agentic engineering in 2026.">
+</picture>
+
+## How I work
+
+- **The model proposes; your tests decide.** When agents write the code, verification is the product. Every change has to prove itself.
+- **Guardrails belong in code, not in prompts.** A CLAUDE.md is a suggestion; a hook is enforcement. More in [Policy as Code for Coding Agents](https://utsabpant.com/blog/policy-as-code-for-coding-agents).
+- **Agents should interview for the job.** Nothing ships unless it passes evals it was never tuned on.
+- **Technical debt is a leadership problem.** It gets paid down when the whole team owns it. More in [Technical Debt: A Shared Responsibility](https://utsabpant.com/blog/technical-debt-as-leadership).
+- **Build teams, not just software.** Systems last longer when the people around them thrive.
+
+## Selected work: agentic engineering
 
 Open-source tools for building, testing, and supervising AI agents.
 
