@@ -59,7 +59,7 @@
 <g class="sh" style="animation-delay:1.1s">
   <line class="acc" x1="48" y1="250" x2="48" y2="262" stroke-width="1"/><line class="acc" x1="398" y1="250" x2="398" y2="262" stroke-width="1"/>
   <path class="acc" d="M48 256H398M48 256l6-3v6zM398 256l-6-3v6z" stroke-width="1" fill="#58a6ff"/>
-  <rect x="152" y="248" width="142" height="16" fill="#0b1a2e"/>
+  <rect x="134" y="248" width="178" height="16" fill="#0b1a2e"/>
   <text class="cap" x="223" y="259.5" text-anchor="middle" style="fill:#58a6ff">12+ YEARS IN PRODUCTION</text>
 </g>
 <text class="cap sh" x="48" y="288" style="animation-delay:1.3s">EDTECH · FINANCIAL SERVICES · INDUSTRIAL AUTOMATION · MANUFACTURING</text>
@@ -89,7 +89,7 @@
 <text class="box sh" x="640" y="210.5" text-anchor="middle" style="animation-delay:2.8s">event bus</text>
 <g class="sh" style="animation-delay:3.1s">
   <circle class="acc" cx="524" cy="141" r="34" fill="none" stroke-dasharray="3 3"/>
-  <path class="acc" d="M500 165 L486 250 H478" fill="none" stroke-width="1"/>
+  <path class="acc" d="M498 163 L468 186 V243 H484" fill="none" stroke-width="1"/>
   <text class="cap" x="490" y="246" style="fill:#58a6ff">DETAIL A</text>
   <text class="sans" x="490" y="262" style="font-size:11.5px;fill:#c3d4ea">nothing ships without passing held-out evals</text>
 </g>
