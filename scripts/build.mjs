@@ -45,63 +45,201 @@ const caption = (text) => `<text class="mono muted" x="20" y="158">${esc(text)}<
 
 /* ------------------------------------------------------------------ hero */
 
+// An isometric architecture stack: three floating planes (agents, platform,
+// cloud). A request drops down through the stack, gets routed on the platform
+// plane, lands in the cloud, and the answer travels back up. CSS only, no
+// scripts or external fonts, so it renders inside GitHub's <img> sandbox.
+const HL = 6; // seconds per request cycle
+const HERO_EXTRA = {
+  light: { accent2: '#7c3aed', glow: 0.07, sheen: '#2563eb', plate: 0.035, lattice: 0.55 },
+  dark: { accent2: '#a78bfa', glow: 0.11, sheen: '#a5c8ff', plate: 0.05, lattice: 0.45 },
+};
+
+const SX = 650; // stack centre x
+const PW = 104; // plate half-width
+const PH = 42; // plate half-height
+const PLATES = [
+  { key: 'agents', y: 84 },
+  { key: 'platform', y: 142 },
+  { key: 'cloud', y: 200 },
+];
+const iso = (cy) => (u, v) => [+(SX + ((u - v) * PW) / 2).toFixed(1), +(cy + ((u + v) * PH) / 2).toFixed(1)];
+const pts = (cy) => {
+  const p = iso(cy);
+  return [p(-1, -1), p(1, -1), p(1, 1), p(-1, 1)].map((q) => q.join(',')).join(' ');
+};
+
+// Keyframe helpers. Every timed part shares one HL-second loop, so they stay in step.
+const pulseKf = (name, s, e) =>
+  `@keyframes ${name}{0%,${s}%{stroke-dashoffset:16;animation-timing-function:cubic-bezier(.55,0,.35,1)}${e}%,100%{stroke-dashoffset:-100}}`;
+const flashKf = (name, t, from, to) =>
+  `@keyframes ${name}{0%,${t}%{transform:scale(1);fill:${from}}${t + 2}%{transform:scale(2.1);fill:${to}}${t + 14}%,100%{transform:scale(1);fill:${from}}}`;
+const hlKf = (name, s, e) => `@keyframes ${name}{0%,${s}%{opacity:0}${s + 4}%,${e}%{opacity:1}${e + 10}%,100%{opacity:0}}`;
+const labKf = (name, s, e, from, to) =>
+  `@keyframes ${name}{0%,${s}%{fill:${from}}${s + 4}%,${e}%{fill:${to}}${e + 10}%,100%{fill:${from}}}`;
+
+// Request flow, as % of the loop.
+const DOWN1 = [[0, 0, 8], [-0.5, 0, 10], [0.5, 0, 12]]; // agents -> platform
+const DOWN2 = [[0, 0, 32], [0, -0.5, 34], [0, 0.5, 36]]; // platform -> cloud
+const TRAVEL = 14;
+const UP = [58, 80]; // cloud -> agents, the answer
+
 const hero = svg(
   840,
   280,
-  'Utsab Pant. Engineering leader and architect. Agentic engineering, cloud architecture. Milwaukee, WI.',
-  (t) => `
-@keyframes in{from{opacity:0;transform:translateY(10px)}}
+  'Utsab Pant. Engineering leader and architect. Agentic engineering and cloud architecture. Milwaukee, WI.',
+  (t) => {
+    const x = HERO_EXTRA[t === THEMES.light ? 'light' : 'dark'];
+    const kf = [];
+    DOWN1.forEach(([, , s], i) => kf.push(pulseKf(`pa${i}`, s, s + TRAVEL), flashKf(`fa${i}`, s - 6 < 0 ? 0 : s - 6, t.ink, t.accent), flashKf(`fb${i}`, s + TRAVEL, t.ink, t.accent)));
+    kf.push(pulseKf('pr', 24, 34));
+    DOWN2.forEach(([, , s], i) => kf.push(pulseKf(`pc${i}`, s, s + TRAVEL), flashKf(`fc${i}`, s + TRAVEL, t.ink, t.accent)));
+    kf.push(pulseKf('pu', UP[0], UP[1]), flashKf('fu', UP[1], t.ink, x.accent2));
+    kf.push(hlKf('h0', 0, 14), hlKf('h1', 20, 36), hlKf('h2', 44, 56), hlKf('h3', 78, 86));
+    kf.push(labKf('l0', 0, 14, t.muted, t.ink), labKf('l1', 20, 36, t.muted, t.ink), labKf('l2', 44, 56, t.muted, t.ink));
+    return `
+${kf.join('\n')}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
 @keyframes fade{from{opacity:0}}
 @keyframes draw{from{stroke-dashoffset:100}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes node{0%{fill:${t.accent};transform:scale(1.8)}14%,100%{fill:${t.ink};transform:scale(1)}}
-@keyframes lab{0%{fill:${t.ink}}24%,100%{fill:${t.muted}}}
-@keyframes chk{0%,50%{stroke-dashoffset:100;opacity:1}57%,80%{stroke-dashoffset:0;opacity:1}88%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes cyc{0%{opacity:0;transform:translateY(5px)}3%,30%{opacity:1;transform:none}33.3%,100%{opacity:0;transform:none}}
-.in{animation:in .9s cubic-bezier(.2,.7,.2,1) both}
-.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.5s}
-.ring{animation:fade 1.2s .3s both}
-.rule{stroke-dasharray:100;animation:draw 1.4s .35s cubic-bezier(.3,.6,.2,1) both}
-.orbit{transform-origin:690px 140px;animation:spin ${L} linear infinite}
-.node{animation:node ${L} linear infinite}
-.lab{font-size:12px;animation:lab ${L} linear infinite}
-.n1,.l1{animation-delay:2s}.n2,.l2{animation-delay:4s}.n3,.l3{animation-delay:6s}
-.chk{stroke-dasharray:100;animation:chk ${L} linear infinite}
-.eyebrow{font-size:12px;letter-spacing:.16em}
-.name{font-size:78px;font-weight:500;letter-spacing:-.02em}
-.sub{font-size:25px;font-style:italic}
-.say{font-size:13px;animation:cyc 12s linear infinite}
-.say2{opacity:0;animation-delay:4s}.say3{opacity:0;animation-delay:8s}
-`,
-  () => `
-<g class="in"><text class="mono muted eyebrow" x="4" y="52">AGENTIC ENGINEERING · CLOUD ARCHITECTURE · MILWAUKEE, WI</text></g>
-<g class="in d1"><text class="serif ink name" x="0" y="138">Utsab Pant</text></g>
-<g class="in d2"><text class="serif muted sub" x="4" y="180">Engineering leader &amp; architect</text></g>
-<line class="s-hair rule" x1="4" y1="216" x2="540" y2="216" pathLength="100"/>
-<g class="in d3">
-  <text class="mono accent" style="font-size:13px" x="4" y="246">›</text>
-  <text class="mono ink say" x="20" y="246">the model proposes; your tests decide</text>
-  <text class="mono ink say say2" x="20" y="246">agents interview for the job</text>
-  <text class="mono ink say say3" x="20" y="246">CLAUDE.md is a suggestion. hooks are enforcement.</text>
+@keyframes drop{from{opacity:0;transform:translateY(-22px)}}
+@keyframes lift{from{opacity:0;transform:translateY(22px)}}
+@keyframes float{from{transform:translateY(3px)}to{transform:translateY(-4px)}}
+@keyframes shadow{from{transform:scale(1);opacity:1}to{transform:scale(.86);opacity:.55}}
+@keyframes sheen{0%{transform:translateX(0)}24%,100%{transform:translateX(720px)}}
+@keyframes glint{0%,4%{stroke-dashoffset:10;opacity:0}6%{opacity:1}30%{stroke-dashoffset:-100;opacity:1}32%,100%{stroke-dashoffset:-100;opacity:0}}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.6s}.d4{animation-delay:.75s}.d5{animation-delay:.9s}
+.rule{stroke-dasharray:100;animation:draw 1.6s .4s cubic-bezier(.3,.6,.2,1) both}
+.tick{stroke-dasharray:100;animation:draw .8s .1s cubic-bezier(.3,.6,.2,1) both}
+.eyebrow{font-size:11.5px;letter-spacing:.2em}
+.name{font-size:80px;font-weight:500;letter-spacing:-.022em}
+.sub{font-size:24px;font-style:italic}
+.meta{font-size:11.5px;letter-spacing:.04em}
+.sheen{animation:sheen 9s 1.8s cubic-bezier(.45,0,.2,1) infinite}
+.glint{stroke-dasharray:10 190;stroke-dashoffset:10;opacity:0;animation:glint ${HL}s 2s linear infinite}
+.halo{animation:fade 2s .3s both}
+.float{animation:float 3.5s ease-in-out infinite alternate}
+.shadow{transform-box:fill-box;transform-origin:center;animation:shadow 3.5s ease-in-out infinite alternate}
+.p0{animation:drop 1.3s .25s cubic-bezier(.2,.8,.2,1) both}
+.p1{animation:fade 1.3s .4s both}
+.p2{animation:lift 1.3s .55s cubic-bezier(.2,.8,.2,1) both}
+.wires{animation:fade 1s 1.3s both}
+.plate{stroke-width:1}
+.top{fill:url(#topfill)}
+.mid,.low{fill:${t.ink};fill-opacity:${x.plate}}
+.side{fill:${t.hair};fill-opacity:.55}
+.dot{fill:${t.muted};fill-opacity:${x.lattice}}
+.hl{fill:none;stroke-width:1.5;opacity:0}
+.wire{stroke:${t.hair};stroke-width:1}
+.pulse{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:16 184;stroke-dashoffset:16}
+.pulse.blur{stroke-width:6;opacity:.35;filter:url(#soft)}
+.lab{font-size:10.5px;letter-spacing:.06em}
+.node{transform-box:fill-box;transform-origin:center}
+`;
+  },
+  (t) => {
+    const x = HERO_EXTRA[t === THEMES.light ? 'light' : 'dark'];
+    const [top, mid, low] = PLATES.map((p) => iso(p.y));
+    const vline = (a, b, [u, v]) => {
+      const [x1, y1] = a(u, v);
+      const [, y2] = b(u, v);
+      return `x1="${x1}" y1="${y1}" x2="${x1}" y2="${y2}"`;
+    };
+    const lattice = (p) =>
+      [-0.5, 0, 0.5]
+        .flatMap((u) => [-0.5, 0, 0.5].map((v) => p(u, v)))
+        .map(([cx, cy]) => `<circle class="dot" cx="${cx}" cy="${cy}" r="1.3"/>`)
+        .join('');
+    const plate = (i, cls, stroke) => {
+      const { y, key } = PLATES[i];
+      const p = iso(y);
+      const [lx, ly] = p(-1, 1);
+      const [bx, by] = p(1, 1);
+      const [rx, ry] = p(1, -1);
+      return `<polygon class="side" points="${lx},${ly} ${bx},${by} ${bx},${by + 5} ${lx},${ly + 5}"/>
+<polygon class="side" style="fill-opacity:.3" points="${bx},${by} ${rx},${ry} ${rx},${ry + 5} ${bx},${by + 5}"/>
+<polygon class="plate ${cls}" stroke="${stroke}" points="${pts(y)}"/>
+<polygon class="hl" stroke="${i === 0 ? 'url(#edge)' : t.accent}" points="${pts(y)}" style="animation:h${i} ${HL}s linear infinite"/>
+${lattice(p)}
+<line class="wire" x1="${rx + 8}" y1="${ry}" x2="${rx + 20}" y2="${ry}"/>
+<text class="mono lab" x="${rx + 26}" y="${ry + 3.5}" style="fill:${t.muted};animation:l${i} ${HL}s linear infinite">${key}</text>`;
+    };
+    const node = (p, [u, v], anim, r = 2.6) => {
+      const [cx, cy] = p(u, v);
+      return `<circle class="node" cx="${cx}" cy="${cy}" r="${r}" style="fill:${t.ink};animation:${anim} ${HL}s linear infinite"/>`;
+    };
+    const pulse = (attrs, anim, color) =>
+      `<line class="pulse blur" ${attrs} pathLength="100" stroke="${color}" style="animation:${anim} ${HL}s linear infinite"/>
+<line class="pulse" ${attrs} pathLength="100" stroke="${color}" style="animation:${anim} ${HL}s linear infinite"/>`;
+    // routing hop on the platform plane: (.5,0) -> (.5,.5) -> (0,.5)
+    const r = [mid(0.5, 0), mid(0.5, 0.5), mid(0, 0.5)];
+    const route = `M${r[0].join(' ')} L${r[1].join(' ')} L${r[2].join(' ')}`;
+    const [ux, uy1] = low(0, 0);
+    const [, uy2] = top(0, 0);
+    return `
+<defs>
+  <clipPath id="nameclip"><text class="serif name" x="0" y="140">Utsab Pant</text></clipPath>
+  <linearGradient id="sheengrad" x1="0" x2="1">
+    <stop offset="0" stop-color="${x.sheen}" stop-opacity="0"/>
+    <stop offset=".5" stop-color="${x.sheen}" stop-opacity=".95"/>
+    <stop offset="1" stop-color="${x.sheen}" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="topfill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="${t.accent}" stop-opacity=".16"/>
+    <stop offset="1" stop-color="${x.accent2}" stop-opacity=".16"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="${t.accent}"/>
+    <stop offset="1" stop-color="${x.accent2}"/>
+  </linearGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="${t.accent}" stop-opacity="${x.glow}"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="pool"><stop offset="0" stop-color="${t.accent}" stop-opacity="${x.glow * 2.4}"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+
+<g class="rise">
+  <line class="s-accent tick" x1="4" y1="56" x2="28" y2="56" stroke-width="1.5" pathLength="100"/>
+  <text class="mono muted eyebrow" x="40" y="60">AGENTIC ENGINEERING · CLOUD ARCHITECTURE</text>
 </g>
-<g class="ring">
-  <circle class="s-hair nofill" cx="690" cy="140" r="80" stroke-width="1"/>
-  <g class="orbit">
-    <circle class="s-accent nofill" cx="690" cy="140" r="80" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="90 412.65" stroke-dashoffset="-287" opacity=".3"/>
-    <circle class="s-accent nofill" cx="690" cy="140" r="80" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="40 462.65" stroke-dashoffset="-337" opacity=".7"/>
-    <circle class="accent" cx="690" cy="60" r="4.5"/>
+<g class="rise d1">
+  <text class="serif ink name" x="0" y="140">Utsab Pant</text>
+  <g clip-path="url(#nameclip)"><g transform="skewX(-18)"><rect class="sheen" x="-150" y="60" width="130" height="100" fill="url(#sheengrad)"/></g></g>
+</g>
+<g class="rise d2"><text class="serif muted sub" x="3" y="184">Engineering leader &amp; architect</text></g>
+<line class="s-hair rule" x1="4" y1="214" x2="500" y2="214" pathLength="100"/>
+<line class="s-accent glint" x1="4" y1="214" x2="500" y2="214" stroke-width="1.5" stroke-linecap="round" pathLength="100"/>
+<text class="mono meta" x="4" y="246">
+  <tspan class="ink rise d3">Milwaukee, WI</tspan><tspan class="muted rise d3">  ·  </tspan><tspan class="ink rise d4">12+ years</tspan><tspan class="muted rise d4">  ·  </tspan><tspan class="ink rise d5">AWS Certified Solutions Architect</tspan>
+</text>
+
+<circle class="halo" cx="${SX}" cy="142" r="190" fill="url(#halo)"/>
+<ellipse class="shadow halo" cx="${SX}" cy="262" rx="100" ry="9" fill="url(#pool)"/>
+<g class="float">
+  <g class="p2">${plate(2, 'low', t.hair)}</g>
+  <g class="wires">
+    ${DOWN2.map(([u, v]) => `<line class="wire" ${vline(mid, low, [u, v])}/>`).join('\n    ')}
+    ${DOWN2.map(([u, v, s], i) => pulse(vline(mid, low, [u, v]), `pc${i}`, t.accent)).join('\n    ')}
+    ${DOWN2.map(([u, v], i) => node(low, [u, v], `fc${i}`)).join('\n    ')}
   </g>
-  <circle class="ink pop node" cx="690" cy="60" r="3.2"/>
-  <circle class="ink pop node n1" cx="770" cy="140" r="3.2"/>
-  <circle class="ink pop node n2" cx="690" cy="220" r="3.2"/>
-  <circle class="ink pop node n3" cx="610" cy="140" r="3.2"/>
-  <text class="mono muted lab" x="690" y="42" text-anchor="middle">plan</text>
-  <text class="mono muted lab l1" x="784" y="144">act</text>
-  <text class="mono muted lab l2" x="690" y="246" text-anchor="middle">verify</text>
-  <text class="mono muted lab l3" x="596" y="144" text-anchor="end">ship</text>
-  <path class="s-ok nofill chk" d="M676 141 l9 9 l19 -21" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+  <g class="p1">${plate(1, 'mid', t.hair)}</g>
+  <g class="wires">
+    <path class="wire" fill="none" d="${route}"/>
+    <path class="pulse blur" d="${route}" pathLength="100" stroke="${t.accent}" style="animation:pr ${HL}s linear infinite"/>
+    <path class="pulse" d="${route}" pathLength="100" stroke="${t.accent}" style="animation:pr ${HL}s linear infinite"/>
+    ${DOWN1.map(([u, v]) => `<line class="wire" ${vline(top, mid, [u, v])}/>`).join('\n    ')}
+    ${DOWN1.map(([u, v], i) => pulse(vline(top, mid, [u, v]), `pa${i}`, t.accent)).join('\n    ')}
+    ${DOWN1.map(([u, v], i) => node(mid, [u, v], `fb${i}`)).join('\n    ')}
+    <circle cx="${mid(0.5, 0.5)[0]}" cy="${mid(0.5, 0.5)[1]}" r="2.6" class="ink"/>
+  </g>
+  <g class="p0">${plate(0, 'top', t.accent)}</g>
+  <g class="wires">
+    ${pulse(`x1="${ux}" y1="${uy1}" x2="${ux}" y2="${uy2}"`, 'pu', x.accent2)}
+    ${DOWN1.map(([u, v], i) => node(top, [u, v], i === 0 ? 'fu' : `fa${i}`, 3)).join('\n    ')}
+  </g>
 </g>
-`,
+`;
+  },
 );
 
 /* ---------------------------------------------------------- agent-factory */
