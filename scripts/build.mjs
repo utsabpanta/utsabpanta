@@ -43,86 +43,202 @@ const appear = (name, t, end = 92, prop = 'opacity', ramp = 1.5) =>
 const L = '8s'; // loop length shared by the plates
 const caption = (text) => `<text class="mono muted" x="20" y="158">${esc(text)}</text>`;
 
-/* ------------------------------------------------------------------ hero */
+/* ------------------------------------------------------------- blueprint */
 
-// Apple-style keynote header: large system type that resolves out of a soft
-// blur, a headline with a slowly flowing spectrum gradient, and a quiet aurora
-// glow behind it. Pure CSS animation, no scripts or web fonts, so it renders
-// in GitHub's <img> sandbox. Motion stops under prefers-reduced-motion.
-const SANS = `-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI','Helvetica Neue',Inter,Arial,sans-serif`;
-const HERO_X = {
-  light: { aura: 0.16, spectrum: ['#0a84ff', '#5e5ce6', '#bf5af2', '#ff375f', '#ff9f0a'], line: 0.5 },
-  dark: { aura: 0.34, spectrum: ['#409cff', '#7d7aff', '#da8fff', '#ff6482', '#ffb340'], line: 0.7 },
+// The header is an engineering drawing sheet: a zoned border, a title block,
+// and a system diagram that drafts itself line by line while a drafting
+// crosshair moves over it. Then a request travels through the finished system
+// on a loop. Pure CSS animation, so it renders inside GitHub's <img> sandbox,
+// and motion stops under prefers-reduced-motion.
+const BP = {
+  light: { paper: '#fbfcfe', grid: '#e8eef6', major: '#d6e0ec', line: '#1e3a5f', ink: '#0b1f36', body: '#334a66', muted: '#6a7f99', accent: '#1f6feb', frame: '#c9d6e6' },
+  dark: { paper: '#0b1a2e', grid: '#11243d', major: '#18304f', line: '#b9d4f5', ink: '#f2f7ff', body: '#c3d4ea', muted: '#7f97b6', accent: '#58a6ff', frame: '#244569' },
 };
-const EASE = 'cubic-bezier(.16,1,.3,1)'; // long, soft ease-out
+const SANS = `Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif`;
+const bpOf = (t) => BP[t === THEMES.light ? 'light' : 'dark'];
+
+const sheetCss = (b) => `
+.sans{font-family:${SANS}}
+.paper{fill:${b.paper}}.frame{stroke:${b.frame}}.ln{stroke:${b.line}}.acc{stroke:${b.accent}}
+.t-ink{fill:${b.ink}}.t-body{fill:${b.body}}.t-muted{fill:${b.muted}}.t-acc{fill:${b.accent}}.t-line{fill:${b.line}}
+.zone{font-family:${MONO};font-size:8px;fill:${b.muted};letter-spacing:.1em}
+.cap{font-family:${MONO};font-size:9px;letter-spacing:.16em;fill:${b.muted}}
+`;
+const gridDefs = (b, id) => `<pattern id="${id}m" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="${b.grid}" stroke-width="1"/></pattern>
+<pattern id="${id}" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#${id}m)"/><path d="M100 0H0V100" fill="none" stroke="${b.major}" stroke-width="1"/></pattern>`;
+
+const EOUT = 'cubic-bezier(.22,.8,.2,1)';
+const BOXES = [
+  // [label, x, y, w, h, draw delay s]
+  ['client', 478, 52, 92, 34, 0.5],
+  ['gateway', 594, 52, 92, 34, 0.8],
+  ['policy hooks', 710, 52, 92, 34, 1.1],
+  ['eval gate', 478, 124, 92, 34, 1.7],
+  ['agent runtime', 594, 124, 92, 34, 1.4],
+  ['tools', 710, 124, 92, 34, 2.0],
+];
+const EDGES = [
+  // [x1,y1,x2,y2, delay]
+  [570, 69, 594, 69, 1.0],
+  [686, 69, 710, 69, 1.3],
+  [640, 86, 640, 124, 1.6],
+  [594, 141, 570, 141, 1.9],
+  [686, 141, 710, 141, 2.2],
+  [524, 158, 524, 196, 2.6],
+  [640, 158, 640, 196, 2.7],
+  [756, 158, 756, 196, 2.8],
+];
+const PEN = [[478, 52], [594, 52], [710, 52], [594, 124], [478, 124], [710, 124], [478, 196], [802, 218]];
 
 const hero = svg(
   840,
-  300,
-  'Utsab Pant. Engineering leader and architect. Agentic engineering and cloud architecture. Milwaukee, WI.',
+  380,
+  'An engineering drawing sheet. Utsab Pant, principal engineer and architect. A system diagram of client, gateway, policy hooks, agent runtime, eval gate, tools and an event bus drafts itself. Title block: agentic systems and cloud architecture, Milwaukee, WI, AWS Certified Solutions Architect.',
   (t) => {
-    const x = HERO_X[t === THEMES.light ? 'light' : 'dark'];
-    return `
-.sans{font-family:${SANS}}
-@keyframes reveal{0%{opacity:0;transform:translateY(18px);filter:blur(14px)}100%{opacity:1;transform:none;filter:blur(0)}}
-@keyframes track{0%{letter-spacing:.02em}100%{letter-spacing:-.035em}}
-@keyframes flow{to{transform:translateX(-900px)}}
-@keyframes bloom{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:none}}
-@keyframes driftA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,-10px) scale(1.15)}}
-@keyframes driftB{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-80px,8px) scale(.9)}}
-@keyframes driftC{0%,100%{transform:translate(0,0) scale(.95)}50%{transform:translate(40px,12px) scale(1.12)}}
-@keyframes sweep{0%,100%{stroke-dashoffset:100}50%{stroke-dashoffset:0}}
-@keyframes linein{from{opacity:0}to{opacity:${x.line}}}
-.reveal{opacity:0;animation:reveal 1.6s ${EASE} both}
-.r1{animation-delay:.15s}.r2{animation-delay:.35s}.r3{animation-delay:.7s}.r4{animation-delay:1.05s}
-.name{font-size:84px;font-weight:700;letter-spacing:-.035em;animation:track 2.2s ${EASE} .35s both}
-.eyebrow{font-size:17px;font-weight:600;letter-spacing:.01em}
-.headline{font-size:34px;font-weight:600;letter-spacing:-.02em}
-.meta{font-size:14px;font-weight:500;letter-spacing:.01em}
-.flow{animation:flow 14s linear infinite}
-.aura{transform-box:fill-box;transform-origin:center;animation:bloom 2.4s ${EASE} .6s both}
-.a1{animation:driftA 16s ease-in-out infinite}
-.a2{animation:driftB 19s ease-in-out infinite}
-.a3{animation:driftC 22s ease-in-out infinite}
-.blob{transform-box:fill-box;transform-origin:center}
-.line{opacity:0;animation:linein 1.6s ease 1.3s both}
+    const b = bpOf(t);
+    const penKf = PEN.map(([x, y], i) => `${Math.round((i / (PEN.length - 1)) * 92)}%{transform:translate(${x}px,${y}px)}`).join('');
+    return `${sheetCss(b)}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pen{0%{opacity:0;transform:translate(478px,52px)}4%{opacity:1}${penKf}100%{opacity:0;transform:translate(802px,218px)}}
+@keyframes req{0%{stroke-dashoffset:12;opacity:1}70%{stroke-dashoffset:-100;opacity:1}71%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes ping{0%,64%{transform:scale(1);opacity:0}70%{transform:scale(1);opacity:1}100%{transform:scale(5);opacity:0}}
+.dr{stroke-dasharray:100;stroke-dashoffset:100;animation:draw .7s ${EOUT} both}
+.sh{opacity:0;animation:show .6s ease both}
+.up{opacity:0;animation:up .9s ${EOUT} both}
+.pen{opacity:0;animation:pen 3.4s cubic-bezier(.45,0,.25,1) .4s both}
+.req{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:12 188;stroke-dashoffset:12;opacity:0;animation:req 4.5s linear 3.6s infinite}
+.reqglow{stroke-width:7;filter:url(#bpsoft)}
+.ping{fill:none;stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0;animation:ping 4.5s ease-out 3.6s infinite}
+.name{font-size:56px;font-weight:650;letter-spacing:-.025em}
+.role{font-size:19px;font-weight:500}
+.lede{font-size:13.5px}
+.box{font-family:${MONO};font-size:10.5px;fill:${b.ink}}
+.tbl{font-family:${MONO};font-size:8px;letter-spacing:.14em;fill:${b.muted}}
+.tbv{font-size:12.5px;font-weight:550;fill:${b.ink}}
 `;
   },
   (t) => {
-    const x = HERO_X[t === THEMES.light ? 'light' : 'dark'];
-    const s = x.spectrum;
-    // Two identical periods side by side, so sliding by one period loops seamlessly.
-    const loop = [s[0], s[1], s[2], s[3], s[4], s[3], s[2], s[1], s[0]];
-    const stops = loop
-      .map((c, i) => `<stop offset="${(i / (loop.length - 1)).toFixed(3)}" stop-color="${c}"/>`)
+    const b = bpOf(t);
+    const ticksX = Array.from({ length: 7 }, (_, i) => 120 + i * 100);
+    const ticksY = [105, 190, 275];
+    const zonesX = Array.from({ length: 8 }, (_, i) => `<text class="zone" x="${70 + i * 100}" y="15" text-anchor="middle">${i + 1}</text>`).join('');
+    const zonesY = ['A', 'B', 'C', 'D'].map((l, i) => `<text class="zone" x="10.5" y="${66 + i * 85}" text-anchor="middle">${l}</text>`).join('');
+    const boxes = BOXES.map(
+      ([l, x, y, w, h, d]) => `<rect class="ln dr" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${b.paper}" stroke-width="1.2" pathLength="100" style="animation-delay:${d}s"/>
+<text class="box sh" x="${x + w / 2}" y="${y + h / 2 + 3.5}" text-anchor="middle" style="animation-delay:${d + 0.35}s">${l}</text>`,
+    ).join('\n');
+    const edges = EDGES.map(
+      ([x1, y1, x2, y2, d]) => `<line class="ln dr" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="1" pathLength="100" style="animation-delay:${d}s"/>`,
+    ).join('\n');
+    const route = 'M524 69 H640 V141 H756 V207 H478';
+    const cells = [
+      ['DRAWN BY', 'Utsab Pant', 20, 200],
+      ['DISCIPLINE', 'Agentic systems · Cloud architecture', 200, 470],
+      ['BASED IN', 'Milwaukee, WI', 470, 600],
+      ['CREDENTIAL', 'AWS Solutions Architect', 600, 770],
+      ['REV', '26.12', 770, 820],
+    ];
+    const tb = cells
+      .map(([k, v, x0], i) => `${i ? `<line class="frame" x1="${x0}" y1="304" x2="${x0}" y2="360"/>` : ''}
+<text class="tbl" x="${x0 + 14}" y="322">${k}</text><text class="sans tbv" x="${x0 + 14}" y="344">${esc(v)}</text>`)
       .join('');
     return `
-<defs>
-  <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0" spreadMethod="repeat">${stops}</linearGradient>
-  <linearGradient id="fadeedge" x1="0" x2="1">
-    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-  </linearGradient>
-  <mask id="edges"><rect x="120" y="270" width="600" height="4" fill="url(#fadeedge)"/></mask>
-  <clipPath id="headclip"><text class="sans headline" x="420" y="206" text-anchor="middle">Engineering leader &amp; architect.</text></clipPath>
-  <filter id="aurablur" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="38"/></filter>
-</defs>
+<defs>${gridDefs(b, 'bpgrid')}
+<filter id="bpsoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<clipPath id="sheetclip"><rect x="20" y="20" width="800" height="340"/></clipPath></defs>
+<rect class="paper" x=".5" y=".5" width="839" height="379" rx="12"/>
+<rect x="20" y="20" width="800" height="340" fill="url(#bpgrid)" opacity=".9"/>
+<rect class="frame" x=".5" y=".5" width="839" height="379" rx="12" fill="none"/>
+<rect class="ln" x="20" y="20" width="800" height="340" fill="none" stroke-width="1.2" opacity=".55"/>
+${ticksX.map((x) => `<line class="ln" x1="${x}" y1="20" x2="${x}" y2="27" opacity=".55"/><line class="ln" x1="${x}" y1="353" x2="${x}" y2="360" opacity=".55"/>`).join('')}
+${ticksY.map((y) => `<line class="ln" x1="20" y1="${y}" x2="27" y2="${y}" opacity=".55"/><line class="ln" x1="813" y1="${y}" x2="820" y2="${y}" opacity=".55"/>`).join('')}
+${zonesX}${zonesY}
 
-<g class="aura" opacity="${x.aura}">
-  <g filter="url(#aurablur)">
-    <ellipse class="blob a1" cx="330" cy="160" rx="150" ry="40" fill="${s[0]}"/>
-    <ellipse class="blob a2" cx="510" cy="168" rx="150" ry="38" fill="${s[2]}"/>
-    <ellipse class="blob a3" cx="420" cy="180" rx="120" ry="30" fill="${s[3]}"/>
-  </g>
+<g class="up" style="animation-delay:.1s"><text class="cap" x="48" y="62">SHEET 01 · PROFILE · SCALE 1:1</text></g>
+<g class="up" style="animation-delay:.25s"><text class="sans name t-ink" x="45" y="124">Utsab Pant</text></g>
+<g class="up" style="animation-delay:.45s"><text class="sans role t-acc" x="48" y="156">Principal engineer &amp; architect</text></g>
+<g class="up" style="animation-delay:.65s">
+  <text class="sans lede t-body" x="48" y="192">I design cloud systems, the AI agents that run</text>
+  <text class="sans lede t-body" x="48" y="212">inside them, and the teams that ship both.</text>
+</g>
+<g class="sh" style="animation-delay:1.1s">
+  <line class="acc" x1="48" y1="250" x2="48" y2="262" stroke-width="1"/><line class="acc" x1="398" y1="250" x2="398" y2="262" stroke-width="1"/>
+  <path class="acc" d="M48 256H398M48 256l6-3v6zM398 256l-6-3v6z" stroke-width="1" fill="${b.accent}"/>
+  <rect x="152" y="248" width="142" height="16" fill="${b.paper}"/>
+  <text class="cap" x="223" y="259.5" text-anchor="middle" style="fill:${b.accent}">12+ YEARS IN PRODUCTION</text>
+</g>
+<text class="cap sh" x="48" y="288" style="animation-delay:1.3s">EDTECH · FINANCIAL SERVICES · INDUSTRIAL AUTOMATION · MANUFACTURING</text>
+
+<text class="cap sh" x="478" y="40" style="animation-delay:.3s">FIG. 1 · AGENT PLATFORM, PLAN VIEW</text>
+${edges}
+${boxes}
+<rect class="ln dr" x="478" y="196" width="324" height="22" rx="3" fill="${b.paper}" stroke-width="1.2" pathLength="100" style="animation-delay:2.4s"/>
+<text class="box sh" x="640" y="210.5" text-anchor="middle" style="animation-delay:2.8s">event bus</text>
+<g class="sh" style="animation-delay:3.1s">
+  <circle class="acc" cx="524" cy="141" r="34" fill="none" stroke-dasharray="3 3"/>
+  <path class="acc" d="M500 165 L486 250 H478" fill="none" stroke-width="1"/>
+  <text class="cap" x="490" y="246" style="fill:${b.accent}">DETAIL A</text>
+  <text class="sans" x="490" y="262" style="font-size:11.5px;fill:${b.body}">nothing ships without passing held-out evals</text>
+</g>
+<path class="req reqglow" d="${route}" pathLength="100" stroke="${b.accent}" opacity=".5"/>
+<path class="req" d="${route}" pathLength="100" stroke="${b.accent}"/>
+<circle class="ping acc" cx="478" cy="207" r="3" vector-effect="non-scaling-stroke"/>
+<g class="pen">
+  <circle r="5" fill="none" stroke="${b.accent}" stroke-width="1.2"/>
+  <path d="M-11 0H-6M6 0H11M0 -11V-6M0 6V11" stroke="${b.accent}" stroke-width="1.2"/>
 </g>
 
-<g class="reveal"><text class="sans muted eyebrow" x="420" y="66" text-anchor="middle">Agentic engineering. Cloud architecture.</text></g>
-<g class="reveal r1"><text class="sans ink name" x="420" y="150" text-anchor="middle">Utsab Pant</text></g>
-<g class="reveal r2">
-  <text class="sans headline" x="420" y="206" text-anchor="middle" fill="${s[1]}">Engineering leader &amp; architect.</text>
-  <g clip-path="url(#headclip)"><rect class="flow" x="0" y="160" width="1800" height="60" fill="url(#spectrum)"/></g>
+<line class="ln" x1="20" y1="304" x2="820" y2="304" stroke-width="1.2" opacity=".55"/>
+<g class="sh" style="animation-delay:.8s">${tb}</g>
+`;
+  },
+);
+
+/* ------------------------------------------------------------------ spec */
+
+const SPEC = [
+  ['12+', 'years shipping software'],
+  ['4', 'industries, from edtech to manufacturing'],
+  ['6', 'open-source tools for AI agents'],
+  ['7', 'essays on agentic engineering in 2026'],
+];
+const spec = svg(
+  840,
+  140,
+  'At a glance: 12+ years shipping software. 4 industries, from edtech to manufacturing. 6 open-source tools for AI agents. 7 essays on agentic engineering in 2026.',
+  (t) => {
+    const b = bpOf(t);
+    return `${sheetCss(b)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.up{opacity:0;animation:up 1s ${EOUT} both}
+.dr{stroke-dasharray:100;animation:draw 1.2s ${EOUT} both}
+.num{font-size:40px;font-weight:650;letter-spacing:-.03em}
+.lab{font-size:12.5px}
+`;
+  },
+  (t) => {
+    const b = bpOf(t);
+    const w = 800 / SPEC.length;
+    return `
+<defs>${gridDefs(b, 'spgrid')}</defs>
+<rect class="paper" x=".5" y=".5" width="839" height="139" rx="12"/>
+<rect x="20" y="20" width="800" height="100" fill="url(#spgrid)" opacity=".9"/>
+<rect class="frame" x=".5" y=".5" width="839" height="139" rx="12" fill="none"/>
+<rect class="ln" x="20" y="20" width="800" height="100" fill="none" stroke-width="1.2" opacity=".55"/>
+<text class="zone" x="10.5" y="74" text-anchor="middle">E</text>
+${SPEC.map(([n, l], i) => {
+  const x = 20 + i * w;
+  return `${i ? `<line class="frame" x1="${x}" y1="20" x2="${x}" y2="120"/>` : ''}
+<g class="up" style="animation-delay:${0.15 + i * 0.15}s">
+  <text class="sans num t-ink" x="${x + 22}" y="72">${esc(n)}</text>
+  <text class="sans lab t-body" x="${x + 24}" y="90">${esc(l.length > 26 ? l.slice(0, l.lastIndexOf(' ', 26)) : l)}</text>
+  ${l.length > 26 ? `<text class="sans lab t-body" x="${x + 24}" y="106">${esc(l.slice(l.lastIndexOf(' ', 26) + 1))}</text>` : ''}
 </g>
-<g class="line"><rect x="120" y="270" width="600" height="1" fill="url(#spectrum)" mask="url(#edges)"/></g>
-<g class="reveal r3"><text class="sans muted meta" x="420" y="250" text-anchor="middle">Milwaukee, WI  ·  12+ years in software  ·  AWS Certified Solutions Architect</text></g>
+<line class="acc dr" x1="${x + 24}" y1="34" x2="${x + 54}" y2="34" stroke-width="2" pathLength="100" style="animation-delay:${0.2 + i * 0.15}s"/>`;
+}).join('\n')}
 `;
   },
 );
@@ -340,7 +456,7 @@ ${caption('an interactive workshop for agentic engineering')}
 
 /* -------------------------------------------------------------------- emit */
 
-const assets = { hero, 'agent-factory': agentFactory, tracebird, alarmdrill, evergreen, toolkit, loopcraft };
+const assets = { hero, spec, 'agent-factory': agentFactory, tracebird, alarmdrill, evergreen, toolkit, loopcraft };
 for (const [name, render] of Object.entries(assets)) {
   for (const [theme, t] of Object.entries(THEMES)) {
     writeFileSync(new URL(`${name}-${theme}.svg`, OUT), render(t));
