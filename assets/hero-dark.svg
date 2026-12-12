@@ -36,20 +36,20 @@
 </style>
 
 <defs>
-  <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0" spreadMethod="repeat"><stop offset="0.000" stop-color="#409cff"/><stop offset="0.200" stop-color="#7d7aff"/><stop offset="0.400" stop-color="#da8fff"/><stop offset="0.600" stop-color="#ff6482"/><stop offset="0.800" stop-color="#ffb340"/><stop offset="1.000" stop-color="#409cff"/></linearGradient>
+  <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0" spreadMethod="repeat"><stop offset="0.000" stop-color="#409cff"/><stop offset="0.125" stop-color="#7d7aff"/><stop offset="0.250" stop-color="#da8fff"/><stop offset="0.375" stop-color="#ff6482"/><stop offset="0.500" stop-color="#ffb340"/><stop offset="0.625" stop-color="#ff6482"/><stop offset="0.750" stop-color="#da8fff"/><stop offset="0.875" stop-color="#7d7aff"/><stop offset="1.000" stop-color="#409cff"/></linearGradient>
   <linearGradient id="fadeedge" x1="0" x2="1">
     <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </linearGradient>
-  <mask id="edges"><rect x="120" y="262" width="600" height="4" fill="url(#fadeedge)"/></mask>
+  <mask id="edges"><rect x="120" y="270" width="600" height="4" fill="url(#fadeedge)"/></mask>
   <clipPath id="headclip"><text class="sans headline" x="420" y="206" text-anchor="middle">Engineering leader &amp; architect.</text></clipPath>
   <filter id="aurablur" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="38"/></filter>
 </defs>
 
 <g class="aura" opacity="0.34">
   <g filter="url(#aurablur)">
-    <ellipse class="blob a1" cx="330" cy="180" rx="150" ry="46" fill="#409cff"/>
-    <ellipse class="blob a2" cx="500" cy="186" rx="150" ry="44" fill="#da8fff"/>
-    <ellipse class="blob a3" cx="420" cy="200" rx="120" ry="34" fill="#ff6482"/>
+    <ellipse class="blob a1" cx="330" cy="160" rx="150" ry="40" fill="#409cff"/>
+    <ellipse class="blob a2" cx="510" cy="168" rx="150" ry="38" fill="#da8fff"/>
+    <ellipse class="blob a3" cx="420" cy="180" rx="120" ry="30" fill="#ff6482"/>
   </g>
 </g>
 
@@ -59,7 +59,7 @@
   <text class="sans headline" x="420" y="206" text-anchor="middle" fill="#7d7aff">Engineering leader &amp; architect.</text>
   <g clip-path="url(#headclip)"><rect class="flow" x="0" y="160" width="1800" height="60" fill="url(#spectrum)"/></g>
 </g>
-<g class="line"><rect x="120" y="262" width="600" height="1" fill="url(#spectrum)" mask="url(#edges)"/></g>
+<g class="line"><rect x="120" y="270" width="600" height="1" fill="url(#spectrum)" mask="url(#edges)"/></g>
 <g class="reveal r3"><text class="sans muted meta" x="420" y="250" text-anchor="middle">Milwaukee, WI  ·  12+ years in software  ·  AWS Certified Solutions Architect</text></g>
 
 </svg>

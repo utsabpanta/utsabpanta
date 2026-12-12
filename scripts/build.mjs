@@ -51,7 +51,7 @@ const caption = (text) => `<text class="mono muted" x="20" y="158">${esc(text)}<
 // in GitHub's <img> sandbox. Motion stops under prefers-reduced-motion.
 const SANS = `-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI','Helvetica Neue',Inter,Arial,sans-serif`;
 const HERO_X = {
-  light: { aura: 0.2, spectrum: ['#0a84ff', '#5e5ce6', '#bf5af2', '#ff375f', '#ff9f0a'], line: 0.5 },
+  light: { aura: 0.16, spectrum: ['#0a84ff', '#5e5ce6', '#bf5af2', '#ff375f', '#ff9f0a'], line: 0.5 },
   dark: { aura: 0.34, spectrum: ['#409cff', '#7d7aff', '#da8fff', '#ff6482', '#ffb340'], line: 0.7 },
 };
 const EASE = 'cubic-bezier(.16,1,.3,1)'; // long, soft ease-out
@@ -92,8 +92,9 @@ const hero = svg(
     const x = HERO_X[t === THEMES.light ? 'light' : 'dark'];
     const s = x.spectrum;
     // Two identical periods side by side, so sliding by one period loops seamlessly.
-    const stops = [...s, s[0]]
-      .map((c, i) => `<stop offset="${(i / s.length).toFixed(3)}" stop-color="${c}"/>`)
+    const loop = [s[0], s[1], s[2], s[3], s[4], s[3], s[2], s[1], s[0]];
+    const stops = loop
+      .map((c, i) => `<stop offset="${(i / (loop.length - 1)).toFixed(3)}" stop-color="${c}"/>`)
       .join('');
     return `
 <defs>
@@ -101,16 +102,16 @@ const hero = svg(
   <linearGradient id="fadeedge" x1="0" x2="1">
     <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </linearGradient>
-  <mask id="edges"><rect x="120" y="262" width="600" height="4" fill="url(#fadeedge)"/></mask>
+  <mask id="edges"><rect x="120" y="270" width="600" height="4" fill="url(#fadeedge)"/></mask>
   <clipPath id="headclip"><text class="sans headline" x="420" y="206" text-anchor="middle">Engineering leader &amp; architect.</text></clipPath>
   <filter id="aurablur" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="38"/></filter>
 </defs>
 
 <g class="aura" opacity="${x.aura}">
   <g filter="url(#aurablur)">
-    <ellipse class="blob a1" cx="330" cy="180" rx="150" ry="46" fill="${s[0]}"/>
-    <ellipse class="blob a2" cx="500" cy="186" rx="150" ry="44" fill="${s[2]}"/>
-    <ellipse class="blob a3" cx="420" cy="200" rx="120" ry="34" fill="${s[3]}"/>
+    <ellipse class="blob a1" cx="330" cy="160" rx="150" ry="40" fill="${s[0]}"/>
+    <ellipse class="blob a2" cx="510" cy="168" rx="150" ry="38" fill="${s[2]}"/>
+    <ellipse class="blob a3" cx="420" cy="180" rx="120" ry="30" fill="${s[3]}"/>
   </g>
 </g>
 
@@ -120,7 +121,7 @@ const hero = svg(
   <text class="sans headline" x="420" y="206" text-anchor="middle" fill="${s[1]}">Engineering leader &amp; architect.</text>
   <g clip-path="url(#headclip)"><rect class="flow" x="0" y="160" width="1800" height="60" fill="url(#spectrum)"/></g>
 </g>
-<g class="line"><rect x="120" y="262" width="600" height="1" fill="url(#spectrum)" mask="url(#edges)"/></g>
+<g class="line"><rect x="120" y="270" width="600" height="1" fill="url(#spectrum)" mask="url(#edges)"/></g>
 <g class="reveal r3"><text class="sans muted meta" x="420" y="250" text-anchor="middle">Milwaukee, WI  ·  12+ years in software  ·  AWS Certified Solutions Architect</text></g>
 `;
   },
