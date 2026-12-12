@@ -213,7 +213,7 @@ ${lattice(p)}
   <tspan class="ink rise d3">Milwaukee, WI</tspan><tspan class="muted rise d3">  ·  </tspan><tspan class="ink rise d4">12+ years</tspan><tspan class="muted rise d4">  ·  </tspan><tspan class="ink rise d5">AWS Certified Solutions Architect</tspan>
 </text>
 
-<circle class="halo" cx="${SX}" cy="142" r="190" fill="url(#halo)"/>
+<circle class="halo" cx="${SX}" cy="146" r="140" fill="url(#halo)"/>
 <ellipse class="shadow halo" cx="${SX}" cy="262" rx="100" ry="9" fill="url(#pool)"/>
 <g class="float">
   <g class="p2">${plate(2, 'low', t.hair)}</g>

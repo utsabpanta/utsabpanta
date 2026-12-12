@@ -109,7 +109,7 @@
   <tspan class="ink rise d3">Milwaukee, WI</tspan><tspan class="muted rise d3">  ·  </tspan><tspan class="ink rise d4">12+ years</tspan><tspan class="muted rise d4">  ·  </tspan><tspan class="ink rise d5">AWS Certified Solutions Architect</tspan>
 </text>
 
-<circle class="halo" cx="650" cy="142" r="190" fill="url(#halo)"/>
+<circle class="halo" cx="650" cy="146" r="140" fill="url(#halo)"/>
 <ellipse class="shadow halo" cx="650" cy="262" rx="100" ry="9" fill="url(#pool)"/>
 <g class="float">
   <g class="p2"><polygon class="side" points="546,200 650,242 650,247 546,205"/>
