@@ -199,15 +199,15 @@ ${boxes}
 /* ------------------------------------------------------------------ spec */
 
 const SPEC = [
-  ['12+', 'years shipping software'],
-  ['4', 'industries, from edtech to manufacturing'],
-  ['6', 'open-source tools for AI agents'],
-  ['7', 'essays on agentic engineering in 2026'],
+  ['12+', 'years shipping', 'production software'],
+  ['4', 'industries, from edtech', 'to manufacturing'],
+  ['6', 'open-source tools', 'for AI agents'],
+  ['7', 'essays on agentic', 'engineering in 2026'],
 ];
 const spec = svg(
   840,
-  140,
-  'At a glance: 12+ years shipping software. 4 industries, from edtech to manufacturing. 6 open-source tools for AI agents. 7 essays on agentic engineering in 2026.',
+  150,
+  'At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 6 open-source tools for AI agents. 7 essays on agentic engineering in 2026.',
   (t) => {
     const b = bpOf(t);
     return `${sheetCss(b)}
@@ -224,20 +224,19 @@ const spec = svg(
     const w = 800 / SPEC.length;
     return `
 <defs>${gridDefs(b, 'spgrid')}</defs>
-<rect class="paper" x=".5" y=".5" width="839" height="139" rx="12"/>
-<rect x="20" y="20" width="800" height="100" fill="url(#spgrid)" opacity=".9"/>
-<rect class="frame" x=".5" y=".5" width="839" height="139" rx="12" fill="none"/>
-<rect class="ln" x="20" y="20" width="800" height="100" fill="none" stroke-width="1.2" opacity=".55"/>
-<text class="zone" x="10.5" y="74" text-anchor="middle">E</text>
-${SPEC.map(([n, l], i) => {
+<rect class="paper" x=".5" y=".5" width="839" height="149" rx="12"/>
+<rect x="20" y="20" width="800" height="110" fill="url(#spgrid)" opacity=".9"/>
+<rect class="frame" x=".5" y=".5" width="839" height="149" rx="12" fill="none"/>
+<rect class="ln" x="20" y="20" width="800" height="110" fill="none" stroke-width="1.2" opacity=".55"/>
+${SPEC.map(([n, l1, l2], i) => {
   const x = 20 + i * w;
-  return `${i ? `<line class="frame" x1="${x}" y1="20" x2="${x}" y2="120"/>` : ''}
+  return `${i ? `<line class="frame" x1="${x}" y1="20" x2="${x}" y2="130"/>` : ''}
+<line class="acc dr" x1="${x + 24}" y1="38" x2="${x + 54}" y2="38" stroke-width="2" pathLength="100" style="animation-delay:${0.2 + i * 0.15}s"/>
 <g class="up" style="animation-delay:${0.15 + i * 0.15}s">
-  <text class="sans num t-ink" x="${x + 22}" y="72">${esc(n)}</text>
-  <text class="sans lab t-body" x="${x + 24}" y="90">${esc(l.length > 26 ? l.slice(0, l.lastIndexOf(' ', 26)) : l)}</text>
-  ${l.length > 26 ? `<text class="sans lab t-body" x="${x + 24}" y="106">${esc(l.slice(l.lastIndexOf(' ', 26) + 1))}</text>` : ''}
-</g>
-<line class="acc dr" x1="${x + 24}" y1="34" x2="${x + 54}" y2="34" stroke-width="2" pathLength="100" style="animation-delay:${0.2 + i * 0.15}s"/>`;
+  <text class="sans num t-ink" x="${x + 22}" y="84">${esc(n)}</text>
+  <text class="sans lab t-body" x="${x + 24}" y="104">${esc(l1)}</text>
+  <text class="sans lab t-body" x="${x + 24}" y="120">${esc(l2)}</text>
+</g>`;
 }).join('\n')}
 `;
   },

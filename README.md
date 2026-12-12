@@ -15,7 +15,7 @@ In the open, I build tools for agentic engineering, making AI agents easier to b
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/spec-dark.svg">
-  <img src="assets/spec-light.svg" width="100%" alt="At a glance: 12+ years shipping software. 4 industries, from edtech to manufacturing. 6 open-source tools for AI agents. 7 essays on agentic engineering in 2026.">
+  <img src="assets/spec-light.svg" width="100%" alt="At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 6 open-source tools for AI agents. 7 essays on agentic engineering in 2026.">
 </picture>
 
 ## How I work
