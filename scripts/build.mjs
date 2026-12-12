@@ -455,7 +455,7 @@ ${caption('an interactive workshop for agentic engineering')}
 
 /* -------------------------------------------------------------------- emit */
 
-const assets = { hero, spec, 'agent-factory': agentFactory, tracebird, alarmdrill, evergreen, toolkit, loopcraft };
+const assets = { header: hero, spec, 'agent-factory': agentFactory, tracebird, alarmdrill, evergreen, toolkit, loopcraft };
 for (const [name, render] of Object.entries(assets)) {
   for (const [theme, t] of Object.entries(THEMES)) {
     writeFileSync(new URL(`${name}-${theme}.svg`, OUT), render(t));
