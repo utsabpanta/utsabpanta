@@ -201,13 +201,13 @@ ${boxes}
 const SPEC = [
   ['12+', 'years shipping', 'production software'],
   ['4', 'industries, from edtech', 'to manufacturing'],
-  ['6', 'open-source tools', 'for AI agents'],
+  ['8', 'open-source tools', 'for AI agents'],
   ['7', 'essays on agentic', 'engineering in 2026'],
 ];
 const spec = svg(
   840,
   150,
-  'At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 6 open-source tools for AI agents. 7 essays on agentic engineering in 2026.',
+  'At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 8 open-source tools for AI agents. 7 essays on agentic engineering in 2026.',
   (t) => {
     const b = bpOf(t);
     return `${sheetCss(b)}
@@ -453,9 +453,111 @@ ${caption('an interactive workshop for agentic engineering')}
 `,
 );
 
+/* ---------------------------------------------------------------- receipts */
+
+// Four suspicions go to the judge. Each test runs on the PR head and on the
+// base branch; only "fails on head, passes on base" is posted as a proven bug.
+const RC = [
+  // [suspicion, head, base, verdict, kind]
+  ['off-by-one in page_count', 'fail', 'pass', 'proven · posted', 'proven'],
+  ['None when cart is empty', 'pass', 'pass', 'discarded', 'gone'],
+  ['page size now 20', 'fail', 'pass', 'vetoed · intended', 'gone'],
+  ['unicode slug collision', 'fail', 'pass', 'proven · posted', 'proven'],
+];
+const rcY = (i) => 60 + i * 22;
+const rcT = (i) => 8 + i * 15;
+const rcLen = (s) => +(s.length * 6.3).toFixed(1); // monospace at 10.5px
+const receipts = svg(
+  420,
+  170,
+  'Four suspicions are tested on the pull request and on the base branch. Two fail on the PR and pass on base, so they are posted as proven bugs. One is vetoed as intended and one is discarded.',
+  () => `
+${RC.map((_, i) => `${appear(`rh${i}`, rcT(i))}\n${appear(`rb${i}`, rcT(i) + 4)}\n${appear(`rv${i}`, rcT(i) + 8)}`).join('\n')}
+${RC.map(([s], i) => `@keyframes rs${i}{0%,${rcT(i) + 8}%{stroke-dashoffset:${rcLen(s)};opacity:1}${rcT(i) + 11}%,92%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}`).join('\n')}
+`,
+  (t) => `
+<text class="mono muted" x="20" y="30">suspicion</text>
+<text class="mono muted" x="212" y="30" text-anchor="middle">head</text>
+<text class="mono muted" x="256" y="30" text-anchor="middle">base</text>
+<text class="mono muted" x="400" y="30" text-anchor="end">verdict</text>
+<line class="s-hair" x1="20" y1="40" x2="400" y2="40"/>
+${RC.map(([s, h, b, v, k], i) => {
+  const y = rcY(i);
+  const cls = (r) => (r === 'fail' ? 'bad' : 'ok');
+  const strike = k === 'gone'
+    ? `<line x1="20" y1="${y - 3.5}" x2="${20 + rcLen(s)}" y2="${y - 3.5}" stroke="${t.muted}" stroke-width="1.2" stroke-dasharray="${rcLen(s)}" style="animation:rs${i} ${L} linear infinite"/>`
+    : '';
+  return `<text class="mono ink" x="20" y="${y}">${esc(s)}</text>${strike}
+<text class="mono ${cls(h)}" x="212" y="${y}" text-anchor="middle" style="animation:rh${i} ${L} linear infinite">${h}</text>
+<text class="mono ${cls(b)}" x="256" y="${y}" text-anchor="middle" style="animation:rb${i} ${L} linear infinite">${b}</text>
+<text class="mono ${k === 'proven' ? 'accent' : 'muted'}" x="400" y="${y}" text-anchor="end" style="animation:rv${i} ${L} linear infinite">${v}</text>`;
+}).join('\n')}
+${caption('no failing test, no comment')}
+`,
+);
+
+/* ---------------------------------------------------------------- tripline */
+
+// 42 mutants of a pricing module. 15 are caught by the existing tests, 27
+// survive. Claude Code writes tests in two rounds; each one only counts once
+// it is verified to catch a mutant, so the score climbs from 36% to 93%.
+const TL_N = 42;
+const tlOrder = (() => {
+  // deterministic shuffle so survivors look scattered, not clumped
+  const a = Array.from({ length: TL_N }, (_, i) => i);
+  let s = 7;
+  for (let i = a.length - 1; i > 0; i--) {
+    s = (s * 1103515245 + 12345) % 2147483648;
+    const j = s % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+})();
+const tlCaught = new Set(tlOrder.slice(0, 15));
+const tlRound1 = tlOrder.slice(15, 22);
+const tlRound2 = tlOrder.slice(22, 39); // the last 3 stay alive (equivalent mutants)
+const tlFlip = new Map([
+  ...tlRound1.map((c, i) => [c, 34 + i * 1.2]),
+  ...tlRound2.map((c, i) => [c, 50 + i * 0.9]),
+]);
+const tlXY = (i) => [30 + (i % 21) * 17, 50 + Math.floor(i / 21) * 18];
+const tripline = svg(
+  420,
+  170,
+  'Forty-two mutants of a pricing module. Fifteen are caught by the existing tests and twenty-seven survive. Claude Code writes tests that catch them, each one verified, and the mutation score climbs from 36% to 93%.',
+  () => `
+${Array.from({ length: TL_N }, (_, i) => appear(`ta${i}`, +(4 + i * 0.45).toFixed(2), 92, 'opacity', 1)).join('\n')}
+${[...tlFlip].map(([c, t]) => `@keyframes tf${c}{0%,${t.toFixed(1)}%{opacity:0;transform:scale(.3)}${(t + 3).toFixed(1)}%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}`).join('\n')}
+@keyframes sc0{0%,4%{opacity:0}6%,68%{opacity:1}70%,100%{opacity:0}}
+${appear('sc1', 69)}
+${appear('tfile', 66)}
+.sc0{animation:sc0 ${L} linear infinite}.sc1{animation:sc1 ${L} linear infinite}.tfile{animation:tfile ${L} linear infinite}
+.big{font-size:30px;font-weight:600;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){.sc0{opacity:0}}
+`,
+  () => `
+<text class="mono muted" x="30" y="30">src/pricing.ts</text>
+<text class="mono muted" x="382" y="30" text-anchor="end">42 mutants</text>
+${Array.from({ length: TL_N }, (_, i) => {
+  const [x, y] = tlXY(i);
+  const shape = tlCaught.has(i)
+    ? `<rect class="ink" x="${x}" y="${y}" width="12" height="12" rx="2"/>`
+    : `<rect class="s-bad nofill" x="${x + 0.75}" y="${y + 0.75}" width="10.5" height="10.5" rx="2" stroke-width="1.5"/>`;
+  const flip = tlFlip.has(i)
+    ? `<rect class="ok pop" x="${x}" y="${y}" width="12" height="12" rx="2" style="animation:tf${i} ${L} cubic-bezier(.3,1.4,.5,1) infinite"/>`
+    : '';
+  return `<g style="animation:ta${i} ${L} linear infinite">${shape}</g>${flip}`;
+}).join('\n')}
+<g class="serif ink big"><text class="sc0" x="28" y="126">36%</text><text class="sc1" x="28" y="126">93%</text></g>
+<text class="mono muted" x="94" y="121">mutation score</text>
+<text class="mono ok tfile" x="382" y="121" text-anchor="end">+ pricing.tripline.test.ts</text>
+${caption('a test counts only if it catches a mutant')}
+`,
+);
+
 /* -------------------------------------------------------------------- emit */
 
-const assets = { header: hero, spec, 'agent-factory': agentFactory, tracebird, alarmdrill, evergreen, toolkit, loopcraft };
+const assets = { header: hero, glance: spec, receipts, tripline, 'agent-factory': agentFactory, tracebird, alarmdrill, evergreen, toolkit, loopcraft };
 for (const [name, render] of Object.entries(assets)) {
   for (const [theme, t] of Object.entries(THEMES)) {
     writeFileSync(new URL(`${name}-${theme}.svg`, OUT), render(t));

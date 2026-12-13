@@ -14,13 +14,13 @@ In the open, I build tools for agentic engineering, making AI agents easier to b
 [Website](https://utsabpant.com) · [Writing](https://utsabpant.com/blog) · [LinkedIn](https://www.linkedin.com/in/utsab-pant-00415b71) · [Email](mailto:utsabpant@utsabpant.com)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/spec-dark.svg">
-  <img src="assets/spec-light.svg" width="100%" alt="At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 6 open-source tools for AI agents. 7 essays on agentic engineering in 2026.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/glance-dark.svg">
+  <img src="assets/glance-light.svg" width="100%" alt="At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 8 open-source tools for AI agents. 7 essays on agentic engineering in 2026.">
 </picture>
 
 ## How I work
 
-- **The model proposes; your tests decide.** When agents write the code, verification is the product. Every change has to prove itself.
+- **The model proposes; your tests decide.** When agents write the code, verification is the product. Every change has to prove itself. It's the idea behind [receipts](https://github.com/utsabpanta/receipts) and [tripline](https://github.com/utsabpanta/tripline).
 - **Guardrails belong in code, not in prompts.** A CLAUDE.md is a suggestion; a hook is enforcement. More in [Policy as Code for Coding Agents](https://utsabpant.com/blog/policy-as-code-for-coding-agents).
 - **Agents should interview for the job.** Nothing ships unless it passes evals it was never tuned on.
 - **Technical debt is a leadership problem.** It gets paid down when the whole team owns it. More in [Technical Debt: A Shared Responsibility](https://utsabpant.com/blog/technical-debt-as-leadership).
@@ -31,6 +31,30 @@ In the open, I build tools for agentic engineering, making AI agents easier to b
 Open-source tools for building, testing, and supervising AI agents.
 
 <table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/utsabpanta/receipts">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/receipts-dark.svg">
+          <img src="assets/receipts-light.svg" width="100%" alt="Four suspicions are tested on the pull request and on the base branch. Two fail on the PR and pass on base, so they are posted as proven bugs. One is vetoed as intended and one is discarded.">
+        </picture>
+      </a>
+      <h3><a href="https://github.com/utsabpanta/receipts">receipts</a></h3>
+      <p>Agentic code review that only comments when a failing test proves the bug. Every finding ships with its receipt: a test that fails on the PR and passes on the base branch.</p>
+      <sub><code>Python</code> <code>code review</code> <code>GitHub Action</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/utsabpanta/tripline">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/tripline-dark.svg">
+          <img src="assets/tripline-light.svg" width="100%" alt="Forty-two mutants of a pricing module. Fifteen are caught by the existing tests and twenty-seven survive. Claude Code writes tests that catch them, and the mutation score climbs from 36% to 93%.">
+        </picture>
+      </a>
+      <h3><a href="https://github.com/utsabpanta/tripline">tripline</a></h3>
+      <p>Finds the bugs your tests would miss, then has Claude Code write the tests that catch them. Every new test is proven by mutation testing. No API key needed.</p>
+      <sub><code>TypeScript</code> <code>mutation testing</code> <code>Claude Code</code></sub>
+    </td>
+  </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/utsabpanta/agent-factory">

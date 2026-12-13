@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" width="420" height="170" role="img" aria-label="Four suspicions are tested on the pull request and on the base branch. Two fail on the PR and pass on base, so they are posted as proven bugs. One is vetoed as intended and one is discarded.">
+<title>Four suspicions are tested on the pull request and on the base branch. Two fail on the PR and pass on base, so they are posted as proven bugs. One is vetoed as intended and one is discarded.</title>
+<style>
+.serif{font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:10.5px}
+.ink{fill:#0f172a}.muted{fill:#64748b}.accent{fill:#2563eb}.ok{fill:#15803d}.bad{fill:#b91c1c}
+.s-ink{stroke:#0f172a}.s-hair{stroke:#d5dbe3}.s-accent{stroke:#2563eb}.s-ok{stroke:#15803d}.s-bad{stroke:#b91c1c}
+.f-hair{fill:#d5dbe3}
+.nofill{fill:none}
+.pop{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+@keyframes rh0{0%,8%{opacity:0}9.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rb0{0%,12%{opacity:0}13.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rv0{0%,16%{opacity:0}17.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rh1{0%,23%{opacity:0}24.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rb1{0%,27%{opacity:0}28.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rv1{0%,31%{opacity:0}32.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rh2{0%,38%{opacity:0}39.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rb2{0%,42%{opacity:0}43.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rv2{0%,46%{opacity:0}47.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rh3{0%,53%{opacity:0}54.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rb3{0%,57%{opacity:0}58.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rv3{0%,61%{opacity:0}62.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes rs0{0%,16%{stroke-dashoffset:151.2;opacity:1}19%,92%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes rs1{0%,31%{stroke-dashoffset:144.9;opacity:1}34%,92%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes rs2{0%,46%{stroke-dashoffset:100.8;opacity:1}49%,92%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes rs3{0%,61%{stroke-dashoffset:138.6;opacity:1}64%,92%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+</style>
+
+<text class="mono muted" x="20" y="30">suspicion</text>
+<text class="mono muted" x="212" y="30" text-anchor="middle">head</text>
+<text class="mono muted" x="256" y="30" text-anchor="middle">base</text>
+<text class="mono muted" x="400" y="30" text-anchor="end">verdict</text>
+<line class="s-hair" x1="20" y1="40" x2="400" y2="40"/>
+<text class="mono ink" x="20" y="60">off-by-one in page_count</text>
+<text class="mono bad" x="212" y="60" text-anchor="middle" style="animation:rh0 8s linear infinite">fail</text>
+<text class="mono ok" x="256" y="60" text-anchor="middle" style="animation:rb0 8s linear infinite">pass</text>
+<text class="mono accent" x="400" y="60" text-anchor="end" style="animation:rv0 8s linear infinite">proven · posted</text>
+<text class="mono ink" x="20" y="82">None when cart is empty</text><line x1="20" y1="78.5" x2="164.9" y2="78.5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="144.9" style="animation:rs1 8s linear infinite"/>
+<text class="mono ok" x="212" y="82" text-anchor="middle" style="animation:rh1 8s linear infinite">pass</text>
+<text class="mono ok" x="256" y="82" text-anchor="middle" style="animation:rb1 8s linear infinite">pass</text>
+<text class="mono muted" x="400" y="82" text-anchor="end" style="animation:rv1 8s linear infinite">discarded</text>
+<text class="mono ink" x="20" y="104">page size now 20</text><line x1="20" y1="100.5" x2="120.8" y2="100.5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="100.8" style="animation:rs2 8s linear infinite"/>
+<text class="mono bad" x="212" y="104" text-anchor="middle" style="animation:rh2 8s linear infinite">fail</text>
+<text class="mono ok" x="256" y="104" text-anchor="middle" style="animation:rb2 8s linear infinite">pass</text>
+<text class="mono muted" x="400" y="104" text-anchor="end" style="animation:rv2 8s linear infinite">vetoed · intended</text>
+<text class="mono ink" x="20" y="126">unicode slug collision</text>
+<text class="mono bad" x="212" y="126" text-anchor="middle" style="animation:rh3 8s linear infinite">fail</text>
+<text class="mono ok" x="256" y="126" text-anchor="middle" style="animation:rb3 8s linear infinite">pass</text>
+<text class="mono accent" x="400" y="126" text-anchor="end" style="animation:rv3 8s linear infinite">proven · posted</text>
+<text class="mono muted" x="20" y="158">no failing test, no comment</text>
+
+</svg>

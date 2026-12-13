@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" width="420" height="170" role="img" aria-label="Forty-two mutants of a pricing module. Fifteen are caught by the existing tests and twenty-seven survive. Claude Code writes tests that catch them, each one verified, and the mutation score climbs from 36% to 93%.">
+<title>Forty-two mutants of a pricing module. Fifteen are caught by the existing tests and twenty-seven survive. Claude Code writes tests that catch them, each one verified, and the mutation score climbs from 36% to 93%.</title>
+<style>
+.serif{font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:10.5px}
+.ink{fill:#f1f5f9}.muted{fill:#8b98a9}.accent{fill:#6ea8fe}.ok{fill:#4ade80}.bad{fill:#f87171}
+.s-ink{stroke:#f1f5f9}.s-hair{stroke:#343b45}.s-accent{stroke:#6ea8fe}.s-ok{stroke:#4ade80}.s-bad{stroke:#f87171}
+.f-hair{fill:#343b45}
+.nofill{fill:none}
+.pop{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+@keyframes ta0{0%,4%{opacity:0}5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta1{0%,4.45%{opacity:0}5.45%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta2{0%,4.9%{opacity:0}5.9%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta3{0%,5.35%{opacity:0}6.35%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta4{0%,5.8%{opacity:0}6.8%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta5{0%,6.25%{opacity:0}7.25%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta6{0%,6.7%{opacity:0}7.7%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta7{0%,7.15%{opacity:0}8.15%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta8{0%,7.6%{opacity:0}8.6%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta9{0%,8.05%{opacity:0}9.05%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta10{0%,8.5%{opacity:0}9.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta11{0%,8.95%{opacity:0}9.95%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta12{0%,9.4%{opacity:0}10.4%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta13{0%,9.85%{opacity:0}10.85%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta14{0%,10.3%{opacity:0}11.3%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta15{0%,10.75%{opacity:0}11.75%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta16{0%,11.2%{opacity:0}12.2%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta17{0%,11.65%{opacity:0}12.65%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta18{0%,12.1%{opacity:0}13.1%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta19{0%,12.55%{opacity:0}13.55%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta20{0%,13%{opacity:0}14%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta21{0%,13.45%{opacity:0}14.45%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta22{0%,13.9%{opacity:0}14.9%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta23{0%,14.35%{opacity:0}15.35%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta24{0%,14.8%{opacity:0}15.8%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta25{0%,15.25%{opacity:0}16.25%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta26{0%,15.7%{opacity:0}16.7%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta27{0%,16.15%{opacity:0}17.15%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta28{0%,16.6%{opacity:0}17.6%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta29{0%,17.05%{opacity:0}18.05%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta30{0%,17.5%{opacity:0}18.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta31{0%,17.95%{opacity:0}18.95%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta32{0%,18.4%{opacity:0}19.4%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta33{0%,18.85%{opacity:0}19.85%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta34{0%,19.3%{opacity:0}20.3%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta35{0%,19.75%{opacity:0}20.75%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta36{0%,20.2%{opacity:0}21.2%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta37{0%,20.65%{opacity:0}21.65%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta38{0%,21.1%{opacity:0}22.1%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta39{0%,21.55%{opacity:0}22.55%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta40{0%,22%{opacity:0}23%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ta41{0%,22.45%{opacity:0}23.45%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes tf23{0%,34.0%{opacity:0;transform:scale(.3)}37.0%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf6{0%,35.2%{opacity:0;transform:scale(.3)}38.2%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf41{0%,36.4%{opacity:0;transform:scale(.3)}39.4%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf40{0%,37.6%{opacity:0;transform:scale(.3)}40.6%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf4{0%,38.8%{opacity:0;transform:scale(.3)}41.8%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf10{0%,40.0%{opacity:0;transform:scale(.3)}43.0%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf32{0%,41.2%{opacity:0;transform:scale(.3)}44.2%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf29{0%,50.0%{opacity:0;transform:scale(.3)}53.0%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf31{0%,50.9%{opacity:0;transform:scale(.3)}53.9%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf35{0%,51.8%{opacity:0;transform:scale(.3)}54.8%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf38{0%,52.7%{opacity:0;transform:scale(.3)}55.7%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf21{0%,53.6%{opacity:0;transform:scale(.3)}56.6%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf30{0%,54.5%{opacity:0;transform:scale(.3)}57.5%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf8{0%,55.4%{opacity:0;transform:scale(.3)}58.4%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf18{0%,56.3%{opacity:0;transform:scale(.3)}59.3%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf16{0%,57.2%{opacity:0;transform:scale(.3)}60.2%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf39{0%,58.1%{opacity:0;transform:scale(.3)}61.1%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf2{0%,59.0%{opacity:0;transform:scale(.3)}62.0%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf37{0%,59.9%{opacity:0;transform:scale(.3)}62.9%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf1{0%,60.8%{opacity:0;transform:scale(.3)}63.8%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf20{0%,61.7%{opacity:0;transform:scale(.3)}64.7%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf26{0%,62.6%{opacity:0;transform:scale(.3)}65.6%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf22{0%,63.5%{opacity:0;transform:scale(.3)}66.5%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes tf27{0%,64.4%{opacity:0;transform:scale(.3)}67.4%,92%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+@keyframes sc0{0%,4%{opacity:0}6%,68%{opacity:1}70%,100%{opacity:0}}
+@keyframes sc1{0%,69%{opacity:0}70.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes tfile{0%,66%{opacity:0}67.5%,92%{opacity:1}97%,100%{opacity:0}}
+.sc0{animation:sc0 8s linear infinite}.sc1{animation:sc1 8s linear infinite}.tfile{animation:tfile 8s linear infinite}
+.big{font-size:30px;font-weight:600;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){.sc0{opacity:0}}
+</style>
+
+<text class="mono muted" x="30" y="30">src/pricing.ts</text>
+<text class="mono muted" x="382" y="30" text-anchor="end">42 mutants</text>
+<g style="animation:ta0 8s linear infinite"><rect class="s-bad nofill" x="30.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g>
+<g style="animation:ta1 8s linear infinite"><rect class="s-bad nofill" x="47.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="47" y="50" width="12" height="12" rx="2" style="animation:tf1 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta2 8s linear infinite"><rect class="s-bad nofill" x="64.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="64" y="50" width="12" height="12" rx="2" style="animation:tf2 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta3 8s linear infinite"><rect class="ink" x="81" y="50" width="12" height="12" rx="2"/></g>
+<g style="animation:ta4 8s linear infinite"><rect class="s-bad nofill" x="98.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="98" y="50" width="12" height="12" rx="2" style="animation:tf4 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta5 8s linear infinite"><rect class="ink" x="115" y="50" width="12" height="12" rx="2"/></g>
+<g style="animation:ta6 8s linear infinite"><rect class="s-bad nofill" x="132.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="132" y="50" width="12" height="12" rx="2" style="animation:tf6 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta7 8s linear infinite"><rect class="ink" x="149" y="50" width="12" height="12" rx="2"/></g>
+<g style="animation:ta8 8s linear infinite"><rect class="s-bad nofill" x="166.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="166" y="50" width="12" height="12" rx="2" style="animation:tf8 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta9 8s linear infinite"><rect class="ink" x="183" y="50" width="12" height="12" rx="2"/></g>
+<g style="animation:ta10 8s linear infinite"><rect class="s-bad nofill" x="200.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="200" y="50" width="12" height="12" rx="2" style="animation:tf10 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta11 8s linear infinite"><rect class="ink" x="217" y="50" width="12" height="12" rx="2"/></g>
+<g style="animation:ta12 8s linear infinite"><rect class="s-bad nofill" x="234.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g>
+<g style="animation:ta13 8s linear infinite"><rect class="ink" x="251" y="50" width="12" height="12" rx="2"/></g>
+<g style="animation:ta14 8s linear infinite"><rect class="s-bad nofill" x="268.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g>
+<g style="animation:ta15 8s linear infinite"><rect class="ink" x="285" y="50" width="12" height="12" rx="2"/></g>
+<g style="animation:ta16 8s linear infinite"><rect class="s-bad nofill" x="302.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="302" y="50" width="12" height="12" rx="2" style="animation:tf16 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta17 8s linear infinite"><rect class="ink" x="319" y="50" width="12" height="12" rx="2"/></g>
+<g style="animation:ta18 8s linear infinite"><rect class="s-bad nofill" x="336.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="336" y="50" width="12" height="12" rx="2" style="animation:tf18 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta19 8s linear infinite"><rect class="ink" x="353" y="50" width="12" height="12" rx="2"/></g>
+<g style="animation:ta20 8s linear infinite"><rect class="s-bad nofill" x="370.75" y="50.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="370" y="50" width="12" height="12" rx="2" style="animation:tf20 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta21 8s linear infinite"><rect class="s-bad nofill" x="30.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="30" y="68" width="12" height="12" rx="2" style="animation:tf21 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta22 8s linear infinite"><rect class="s-bad nofill" x="47.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="47" y="68" width="12" height="12" rx="2" style="animation:tf22 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta23 8s linear infinite"><rect class="s-bad nofill" x="64.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="64" y="68" width="12" height="12" rx="2" style="animation:tf23 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta24 8s linear infinite"><rect class="ink" x="81" y="68" width="12" height="12" rx="2"/></g>
+<g style="animation:ta25 8s linear infinite"><rect class="ink" x="98" y="68" width="12" height="12" rx="2"/></g>
+<g style="animation:ta26 8s linear infinite"><rect class="s-bad nofill" x="115.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="115" y="68" width="12" height="12" rx="2" style="animation:tf26 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta27 8s linear infinite"><rect class="s-bad nofill" x="132.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="132" y="68" width="12" height="12" rx="2" style="animation:tf27 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta28 8s linear infinite"><rect class="ink" x="149" y="68" width="12" height="12" rx="2"/></g>
+<g style="animation:ta29 8s linear infinite"><rect class="s-bad nofill" x="166.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="166" y="68" width="12" height="12" rx="2" style="animation:tf29 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta30 8s linear infinite"><rect class="s-bad nofill" x="183.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="183" y="68" width="12" height="12" rx="2" style="animation:tf30 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta31 8s linear infinite"><rect class="s-bad nofill" x="200.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="200" y="68" width="12" height="12" rx="2" style="animation:tf31 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta32 8s linear infinite"><rect class="s-bad nofill" x="217.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="217" y="68" width="12" height="12" rx="2" style="animation:tf32 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta33 8s linear infinite"><rect class="ink" x="234" y="68" width="12" height="12" rx="2"/></g>
+<g style="animation:ta34 8s linear infinite"><rect class="ink" x="251" y="68" width="12" height="12" rx="2"/></g>
+<g style="animation:ta35 8s linear infinite"><rect class="s-bad nofill" x="268.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="268" y="68" width="12" height="12" rx="2" style="animation:tf35 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta36 8s linear infinite"><rect class="ink" x="285" y="68" width="12" height="12" rx="2"/></g>
+<g style="animation:ta37 8s linear infinite"><rect class="s-bad nofill" x="302.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="302" y="68" width="12" height="12" rx="2" style="animation:tf37 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta38 8s linear infinite"><rect class="s-bad nofill" x="319.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="319" y="68" width="12" height="12" rx="2" style="animation:tf38 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta39 8s linear infinite"><rect class="s-bad nofill" x="336.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="336" y="68" width="12" height="12" rx="2" style="animation:tf39 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta40 8s linear infinite"><rect class="s-bad nofill" x="353.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="353" y="68" width="12" height="12" rx="2" style="animation:tf40 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g style="animation:ta41 8s linear infinite"><rect class="s-bad nofill" x="370.75" y="68.75" width="10.5" height="10.5" rx="2" stroke-width="1.5"/></g><rect class="ok pop" x="370" y="68" width="12" height="12" rx="2" style="animation:tf41 8s cubic-bezier(.3,1.4,.5,1) infinite"/>
+<g class="serif ink big"><text class="sc0" x="28" y="126">36%</text><text class="sc1" x="28" y="126">93%</text></g>
+<text class="mono muted" x="94" y="121">mutation score</text>
+<text class="mono ok tfile" x="382" y="121" text-anchor="end">+ pricing.tripline.test.ts</text>
+<text class="mono muted" x="20" y="158">a test counts only if it catches a mutant</text>
+
+</svg>
