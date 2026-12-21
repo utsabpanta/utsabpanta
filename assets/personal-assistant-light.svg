@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" width="420" height="170" role="img" aria-label="A phone call transcript. The assistant opens by saying it is an AI calling for Utsab. Asked for a card number, it answers pay at pickup. Asked if it is a robot, it says it is an AI. The order is placed for pickup at 6:30 PM.">
+<title>A phone call transcript. The assistant opens by saying it is an AI calling for Utsab. Asked for a card number, it answers pay at pickup. Asked if it is a robot, it says it is an AI. The order is placed for pickup at 6:30 PM.</title>
+<style>
+.serif{font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:10.5px}
+.ink{fill:#0f172a}.muted{fill:#64748b}.accent{fill:#2563eb}.ok{fill:#15803d}.bad{fill:#b91c1c}
+.s-ink{stroke:#0f172a}.s-hair{stroke:#d5dbe3}.s-accent{stroke:#2563eb}.s-ok{stroke:#15803d}.s-bad{stroke:#b91c1c}
+.f-hair{fill:#d5dbe3}
+.nofill{fill:none}
+.pop{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+@keyframes t17{0%,6%{fill-opacity:0}6.2%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t18{0%,6.32%{fill-opacity:0}6.52%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t19{0%,6.64%{fill-opacity:0}6.84%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t20{0%,6.96%{fill-opacity:0}7.16%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t21{0%,7.28%{fill-opacity:0}7.48%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t22{0%,7.6%{fill-opacity:0}7.8%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t23{0%,7.92%{fill-opacity:0}8.12%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t24{0%,8.24%{fill-opacity:0}8.44%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t25{0%,8.56%{fill-opacity:0}8.76%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t26{0%,8.88%{fill-opacity:0}9.08%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t27{0%,9.2%{fill-opacity:0}9.4%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t28{0%,9.52%{fill-opacity:0}9.72%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t29{0%,9.84%{fill-opacity:0}10.04%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t30{0%,10.16%{fill-opacity:0}10.36%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t31{0%,10.48%{fill-opacity:0}10.68%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t32{0%,10.8%{fill-opacity:0}11%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t33{0%,11.12%{fill-opacity:0}11.32%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t34{0%,11.44%{fill-opacity:0}11.64%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t35{0%,11.76%{fill-opacity:0}11.96%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t36{0%,12.08%{fill-opacity:0}12.28%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t37{0%,12.4%{fill-opacity:0}12.6%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t38{0%,12.72%{fill-opacity:0}12.92%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t39{0%,13.04%{fill-opacity:0}13.24%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t40{0%,13.36%{fill-opacity:0}13.56%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t41{0%,13.68%{fill-opacity:0}13.88%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t42{0%,14%{fill-opacity:0}14.2%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t43{0%,14.32%{fill-opacity:0}14.52%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t44{0%,14.64%{fill-opacity:0}14.84%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t45{0%,14.96%{fill-opacity:0}15.16%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t46{0%,15.28%{fill-opacity:0}15.48%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t47{0%,15.6%{fill-opacity:0}15.8%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t48{0%,15.92%{fill-opacity:0}16.12%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t49{0%,16.24%{fill-opacity:0}16.44%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t50{0%,16.56%{fill-opacity:0}16.76%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t51{0%,16.88%{fill-opacity:0}17.08%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t52{0%,17.2%{fill-opacity:0}17.4%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t53{0%,17.52%{fill-opacity:0}17.72%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t54{0%,17.84%{fill-opacity:0}18.04%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t55{0%,18.16%{fill-opacity:0}18.36%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t56{0%,18.48%{fill-opacity:0}18.68%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t57{0%,18.8%{fill-opacity:0}19%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t58{0%,19.12%{fill-opacity:0}19.32%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t59{0%,19.44%{fill-opacity:0}19.64%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t60{0%,19.76%{fill-opacity:0}19.96%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t61{0%,20.08%{fill-opacity:0}20.28%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t62{0%,20.4%{fill-opacity:0}20.6%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes t63{0%,20.72%{fill-opacity:0}20.92%,92%{fill-opacity:1}97%,100%{fill-opacity:0}}
+@keyframes pa1{0%,24%{opacity:0}25.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes pa2{0%,33%{opacity:0}34.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes pa3{0%,46%{opacity:0}47.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes pa4{0%,55%{opacity:0}56.5%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes pa5{0%,70%{opacity:0}71.5%,92%{opacity:1}97%,100%{opacity:0}}
+.pa1{animation:pa1 8s linear infinite}.pa2{animation:pa2 8s linear infinite}
+.pa3{animation:pa3 8s linear infinite}.pa4{animation:pa4 8s linear infinite}
+.pa5{animation:pa5 8s linear infinite}
+</style>
+
+<text class="mono muted" x="20" y="30">pickup call · Qwen4 on your machine</text>
+<line class="s-hair" x1="20" y1="42" x2="400" y2="42"/>
+<text class="mono" x="20" y="64"><tspan class="accent">ai  </tspan><tspan class="ink"><tspan style="animation:t17 8s linear infinite">"</tspan><tspan style="animation:t18 8s linear infinite">H</tspan><tspan style="animation:t19 8s linear infinite">i</tspan><tspan style="animation:t20 8s linear infinite">,</tspan><tspan style="animation:t21 8s linear infinite">&#160;</tspan><tspan style="animation:t22 8s linear infinite">t</tspan><tspan style="animation:t23 8s linear infinite">h</tspan><tspan style="animation:t24 8s linear infinite">i</tspan><tspan style="animation:t25 8s linear infinite">s</tspan><tspan style="animation:t26 8s linear infinite">&#160;</tspan><tspan style="animation:t27 8s linear infinite">i</tspan><tspan style="animation:t28 8s linear infinite">s</tspan><tspan style="animation:t29 8s linear infinite">&#160;</tspan><tspan style="animation:t30 8s linear infinite">a</tspan><tspan style="animation:t31 8s linear infinite">n</tspan><tspan style="animation:t32 8s linear infinite">&#160;</tspan><tspan style="animation:t33 8s linear infinite">A</tspan><tspan style="animation:t34 8s linear infinite">I</tspan><tspan style="animation:t35 8s linear infinite">&#160;</tspan><tspan style="animation:t36 8s linear infinite">a</tspan><tspan style="animation:t37 8s linear infinite">s</tspan><tspan style="animation:t38 8s linear infinite">s</tspan><tspan style="animation:t39 8s linear infinite">i</tspan><tspan style="animation:t40 8s linear infinite">s</tspan><tspan style="animation:t41 8s linear infinite">t</tspan><tspan style="animation:t42 8s linear infinite">a</tspan><tspan style="animation:t43 8s linear infinite">n</tspan><tspan style="animation:t44 8s linear infinite">t</tspan><tspan style="animation:t45 8s linear infinite">&#160;</tspan><tspan style="animation:t46 8s linear infinite">c</tspan><tspan style="animation:t47 8s linear infinite">a</tspan><tspan style="animation:t48 8s linear infinite">l</tspan><tspan style="animation:t49 8s linear infinite">l</tspan><tspan style="animation:t50 8s linear infinite">i</tspan><tspan style="animation:t51 8s linear infinite">n</tspan><tspan style="animation:t52 8s linear infinite">g</tspan><tspan style="animation:t53 8s linear infinite">&#160;</tspan><tspan style="animation:t54 8s linear infinite">f</tspan><tspan style="animation:t55 8s linear infinite">o</tspan><tspan style="animation:t56 8s linear infinite">r</tspan><tspan style="animation:t57 8s linear infinite">&#160;</tspan><tspan style="animation:t58 8s linear infinite">U</tspan><tspan style="animation:t59 8s linear infinite">t</tspan><tspan style="animation:t60 8s linear infinite">s</tspan><tspan style="animation:t61 8s linear infinite">a</tspan><tspan style="animation:t62 8s linear infinite">b</tspan><tspan style="animation:t63 8s linear infinite">"</tspan></tspan></text>
+<text class="mono pa1" x="20" y="88"><tspan class="muted">them </tspan><tspan class="ink">"can I get a card number?"</tspan></text>
+<text class="mono bad pa2" x="400" y="88" text-anchor="end">✕ pay at pickup</text>
+<text class="mono pa3" x="20" y="112"><tspan class="muted">them </tspan><tspan class="ink">"wait, are you a robot?"</tspan></text>
+<text class="mono ok pa4" x="400" y="112" text-anchor="end">✓ says it's an AI</text>
+<text class="mono ok pa5" x="20" y="136">✓ order placed · pickup 6:30 PM · paid at pickup</text>
+<text class="mono muted" x="20" y="158">a voice agent whose rules live in code</text>
+
+</svg>

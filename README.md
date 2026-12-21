@@ -15,13 +15,13 @@ In the open, I build tools for agentic engineering, making AI agents easier to b
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/glance-dark.svg">
-  <img src="assets/glance-light.svg" width="100%" alt="At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 8 open-source tools for AI agents. 7 essays on agentic engineering in 2026.">
+  <img src="assets/glance-light.svg" width="100%" alt="At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 9 open-source tools for AI agents. 7 essays on agentic engineering in 2026.">
 </picture>
 
 ## How I work
 
 - **The model proposes; your tests decide.** When agents write the code, verification is the product. Every change has to prove itself. It's the idea behind [receipts](https://github.com/utsabpanta/receipts) and [tripline](https://github.com/utsabpanta/tripline).
-- **Guardrails belong in code, not in prompts.** A CLAUDE.md is a suggestion; a hook is enforcement. More in [Policy as Code for Coding Agents](https://utsabpant.com/blog/policy-as-code-for-coding-agents).
+- **Guardrails belong in code, not in prompts.** A CLAUDE.md is a suggestion; a hook is enforcement. It's why the phone agent in [personal-assistant](https://github.com/utsabpanta/personal-assistant) can't claim to be human or read out a card number. More in [Policy as Code for Coding Agents](https://utsabpant.com/blog/policy-as-code-for-coding-agents).
 - **Agents should interview for the job.** Nothing ships unless it passes evals it was never tuned on.
 - **Technical debt is a leadership problem.** It gets paid down when the whole team owns it. More in [Technical Debt: A Shared Responsibility](https://utsabpant.com/blog/technical-debt-as-leadership).
 - **Build teams, not just software.** Systems last longer when the people around them thrive.
@@ -31,6 +31,22 @@ In the open, I build tools for agentic engineering, making AI agents easier to b
 Open-source tools for building, testing, and supervising AI agents.
 
 <table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/utsabpanta/personal-assistant">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/personal-assistant-dark.svg">
+          <img src="assets/personal-assistant-light.svg" width="100%" alt="A phone call transcript. The assistant opens by saying it is an AI calling for Utsab. Asked for a card number, it answers pay at pickup. Asked if it is a robot, it says it is an AI. The order is placed for pickup at 6:30 PM.">
+        </picture>
+      </a>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/utsabpanta/personal-assistant">personal-assistant</a> <sub><code>new</code></sub></h3>
+      <p>A personal assistant on open models you host yourself. It debriefs your meetings, briefs you before them, and phones restaurants to place pickup orders.</p>
+      <p>The rules that matter live in code, not prompts: the call opens by saying it's an AI, nothing is paid by phone, and the order can't drift from what you approved. Every debrief item cites the transcript line it came from.</p>
+      <sub><code>Python</code> <code>voice agent</code> <code>Qwen4</code> <code>Pipecat</code> <code>self-hosted</code></sub>
+    </td>
+  </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/utsabpanta/receipts">

@@ -201,13 +201,13 @@ ${boxes}
 const SPEC = [
   ['12+', 'years shipping', 'production software'],
   ['4', 'industries, from edtech', 'to manufacturing'],
-  ['8', 'open-source tools', 'for AI agents'],
+  ['9', 'open-source tools', 'for AI agents'],
   ['7', 'essays on agentic', 'engineering in 2026'],
 ];
 const spec = svg(
   840,
   150,
-  'At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 8 open-source tools for AI agents. 7 essays on agentic engineering in 2026.',
+  'At a glance: 12+ years shipping production software. 4 industries, from edtech to manufacturing. 9 open-source tools for AI agents. 7 essays on agentic engineering in 2026.',
   (t) => {
     const b = bpOf(t);
     return `${sheetCss(b)}
@@ -555,9 +555,43 @@ ${caption('a test counts only if it catches a mutant')}
 `,
 );
 
+/* ------------------------------------------------------- personal-assistant */
+
+// A pickup call on open models. The opening line discloses the AI, then the
+// rules that live in code answer the two risky moments: a request for a card
+// number and "are you a robot?". The order is placed, paid at pickup.
+const paOpen = typed('"Hi, this is an AI assistant calling for Utsab"', 6, 0.32);
+const personalAssistant = svg(
+  420,
+  170,
+  'A phone call transcript. The assistant opens by saying it is an AI calling for Utsab. Asked for a card number, it answers pay at pickup. Asked if it is a robot, it says it is an AI. The order is placed for pickup at 6:30 PM.',
+  () => `
+${paOpen.css}
+${appear('pa1', 24)}
+${appear('pa2', 33)}
+${appear('pa3', 46)}
+${appear('pa4', 55)}
+${appear('pa5', 70)}
+.pa1{animation:pa1 ${L} linear infinite}.pa2{animation:pa2 ${L} linear infinite}
+.pa3{animation:pa3 ${L} linear infinite}.pa4{animation:pa4 ${L} linear infinite}
+.pa5{animation:pa5 ${L} linear infinite}
+`,
+  () => `
+<text class="mono muted" x="20" y="30">pickup call · Qwen4 on your machine</text>
+<line class="s-hair" x1="20" y1="42" x2="400" y2="42"/>
+<text class="mono" x="20" y="64"><tspan class="accent">ai  </tspan><tspan class="ink">${paOpen.spans}</tspan></text>
+<text class="mono pa1" x="20" y="88"><tspan class="muted">them </tspan><tspan class="ink">"can I get a card number?"</tspan></text>
+<text class="mono bad pa2" x="400" y="88" text-anchor="end">✕ pay at pickup</text>
+<text class="mono pa3" x="20" y="112"><tspan class="muted">them </tspan><tspan class="ink">"wait, are you a robot?"</tspan></text>
+<text class="mono ok pa4" x="400" y="112" text-anchor="end">✓ says it's an AI</text>
+<text class="mono ok pa5" x="20" y="136">✓ order placed · pickup 6:30 PM · paid at pickup</text>
+${caption('a voice agent whose rules live in code')}
+`,
+);
+
 /* -------------------------------------------------------------------- emit */
 
-const assets = { header: hero, glance: spec, receipts, tripline, 'agent-factory': agentFactory, tracebird, alarmdrill, evergreen, toolkit, loopcraft };
+const assets = { header: hero, glance: spec, 'personal-assistant': personalAssistant, receipts, tripline, 'agent-factory': agentFactory, tracebird, alarmdrill, evergreen, toolkit, loopcraft };
 for (const [name, render] of Object.entries(assets)) {
   for (const [theme, t] of Object.entries(THEMES)) {
     writeFileSync(new URL(`${name}-${theme}.svg`, OUT), render(t));
