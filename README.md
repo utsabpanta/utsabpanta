@@ -7,7 +7,7 @@
 
 I'm an engineering leader and architect with 12+ years of shipping software across edtech, financial services, industrial automation, and manufacturing.
 
-Today I lead the content authoring platform at College Board, building the tools educators rely on to shape opportunities for millions of students. I care as much about building teams that thrive as about the software they ship.
+Today I lead the engineering teams behind AP scoring at College Board, building the systems that deliver accurate, timely results at scale. I care as much about building teams that thrive as about the software they ship.
 
 In the open, I build tools for agentic engineering, making AI agents easier to build, test, and supervise, and I write about what I learn along the way.
 
