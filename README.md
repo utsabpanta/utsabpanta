@@ -39,8 +39,8 @@ Two games, a learning app for kids and a news page. Each one opens in your brows
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://utsabpant.com/car-race/"><img src="assets/sunlap.jpg" width="100%" alt="Sunlap, a racing game. A red car drives through fields at sunset, in first place on the last lap."></a>
-      <h3><a href="https://github.com/utsabpanta/sunlap">Sunlap</a> · <a href="https://utsabpant.com/car-race/">race a lap</a></h3>
+      <a href="https://utsabpant.com/sunlap/"><img src="assets/sunlap.jpg" width="100%" alt="Sunlap, a racing game. A red car drives through fields at sunset, in first place on the last lap."></a>
+      <h3><a href="https://github.com/utsabpanta/sunlap">Sunlap</a> · <a href="https://utsabpant.com/sunlap/">race a lap</a></h3>
       <p>A racing game where every race is one day long, from sunrise to headlights. 3D without a game engine, and tests drive all five tracks with no graphics at all.</p>
       <sub><code>JavaScript</code> <code>WebGL</code> <code>game</code></sub>
     </td>
